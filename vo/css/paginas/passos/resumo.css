@@ -1,0 +1,6 @@
+/* ==========================================================================
+   RESUMO DO PERFIL
+   Usado em: passo 13 do profissional.
+   Muda aqui a largura máxima e o alinhamento das linhas do resumo.
+   ========================================================================== */
+.vo-resumo__linha > div { min-width: 0; }

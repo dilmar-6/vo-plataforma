@@ -1,0 +1,979 @@
+<!-- ==========================================================================
+     KIT DE BASE DA VO (index.html)
+     O que trata: mostra variáveis, temas e componentes base para aprovação da Etapa 1.
+     Onde é usado: página de trabalho em vo/ferramentas/kit.html; não faz parte dos ecrãs do produto.
+     O que se pode mudar: textos das amostras e secções. Os estilos vêm de css/paginas/base/kit.css e
+                 o comportamento em js/paginas/base/kit.js.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kit de base da VO: variáveis, temas e componentes reutilizáveis. Documento de trabalho interno.">
+  <title>Kit de base · VO</title>
+
+  <!-- Favicon e fonte local (sem ligação externa) -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../css/componentes/header.css">
+
+  <!-- Estilos desta página -->
+  <link rel="stylesheet" href="../../css/paginas/base/kit.css">
+
+  <!-- Serviços: o tema aplica-se antes de a página aparecer; as rotas dão os caminhos dos ficheiros -->
+  <script src="../../js/servicos/tema.js"></script>
+  <script src="../../js/servicos/rotas.js"></script>
+
+  <!-- Componentes e comportamento do kit (a ordem importa) -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/paginas/base/kit.js" defer></script>
+</head>
+
+<body class="kit">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- ======================================================================
+       BARRA DE TRABALHO DO KIT (não faz parte do produto)
+       ====================================================================== -->
+  <header class="kit-barra">
+    <div class="kit-barra__interno">
+      <a class="kit-barra__marca" href="#topo" aria-label="VO — início do kit">
+        <vo-logotipo tamanho="compacto"></vo-logotipo>
+        <span class="kit-barra__nome">Kit de base</span>
+      </a>
+      <div class="kit-barra__acoes">
+        <a class="vo-botao vo-botao--fantasma vo-botao--pequeno kit-barra__ambientes" href="ambiente.html">Ver os ambientes</a>
+
+        <!-- Seletor rápido de tema: usa o mesmo mecanismo de Definições > Aparência -->
+        <div class="kit-barra__tema">
+          <span class="kit-barra__tema-rotulo vo-legenda" id="kit-tema-rotulo">Tema</span>
+          <fieldset class="vo-segmentado kit-tema" aria-labelledby="kit-tema-rotulo">
+            <legend class="vo-visualmente-oculto">Tema da página</legend>
+            <div class="vo-segmentado__opcoes">
+              <label class="vo-segmentado__opcao" title="Igual ao dispositivo">
+                <input type="radio" name="tema-barra" value="dispositivo" data-tema-opcao>
+                <span class="vo-segmentado__rotulo">
+                  <span class="vo-icone" data-icone="monitor" aria-hidden="true"></span>
+                  <span class="kit-tema__texto">Igual ao dispositivo</span>
+                </span>
+              </label>
+              <label class="vo-segmentado__opcao" title="Claro">
+                <input type="radio" name="tema-barra" value="claro" data-tema-opcao>
+                <span class="vo-segmentado__rotulo">
+                  <span class="vo-icone" data-icone="sol" aria-hidden="true"></span>
+                  <span class="kit-tema__texto">Claro</span>
+                </span>
+              </label>
+              <label class="vo-segmentado__opcao" title="Escuro">
+                <input type="radio" name="tema-barra" value="escuro" data-tema-opcao>
+                <span class="vo-segmentado__rotulo">
+                  <span class="vo-icone" data-icone="lua" aria-hidden="true"></span>
+                  <span class="kit-tema__texto">Escuro</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="vo-container kit-main" id="conteudo">
+    <!-- ====================================================================
+         ABERTURA
+         ==================================================================== -->
+    <section class="kit-hero" id="topo" aria-labelledby="kit-titulo">
+      <div class="kit-hero__texto">
+        <p class="vo-sobretitulo">VO · Kit de base · Etapa 1</p>
+        <h1 class="vo-titulo-pagina" id="kit-titulo">Uma base leve, clara e pronta para crescer.</h1>
+        <p class="vo-texto kit-hero__frase">Estrutura, variáveis, temas e componentes base da VO. O que se repete está escrito uma vez e pronto a reutilizar.</p>
+        <div class="vo-fileira">
+          <a class="vo-botao vo-botao--principal" href="#temas">
+            Ver temas e cores
+            <span class="vo-icone" data-icone="seta-baixo" aria-hidden="true"></span>
+          </a>
+          <a class="vo-botao vo-botao--secundario" href="#mascotes">Ver mascotes</a>
+        </div>
+        <div class="vo-alerta vo-alerta--info kit-hero__nota" role="note">
+          <span class="vo-icone vo-alerta__icone" data-icone="info" aria-hidden="true"></span>
+          <div class="vo-alerta__conteudo">
+            <p class="vo-alerta__texto"><strong>Documento de trabalho.</strong> Esta página reúne os componentes base da VO e não é um ecrã do produto. As amostras usam texto de interface.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ficha técnica da base -->
+      <aside class="kit-ficha" aria-label="Ficha técnica da base">
+        <div class="kit-ficha__topo">
+          <span class="vo-sobretitulo">Ficha técnica</span>
+          <span class="vo-selo">Base 01</span>
+        </div>
+        <dl class="kit-ficha__lista">
+          <div class="kit-ficha__linha">
+            <dt>Fonte</dt>
+            <dd>Space Grotesk · local</dd>
+          </div>
+          <div class="kit-ficha__linha">
+            <dt>Grelha</dt>
+            <dd>4 · 8 · 12 colunas</dd>
+          </div>
+          <div class="kit-ficha__linha">
+            <dt>Espaçamento</dt>
+            <dd>8 níveis · 4 a 64px</dd>
+          </div>
+          <div class="kit-ficha__linha">
+            <dt>Largura</dt>
+            <dd>1200px · menu 248px</dd>
+          </div>
+          <div class="kit-ficha__linha">
+            <dt>Temas</dt>
+            <dd>Claro e escuro</dd>
+          </div>
+          <div class="kit-ficha__linha">
+            <dt>Ícones</dt>
+            <dd>Lucide · locais</dd>
+          </div>
+        </dl>
+        <p class="vo-legenda">Sem servidor, sem base de dados e sem autenticação nesta etapa.</p>
+      </aside>
+    </section>
+
+    <!-- Índice das secções -->
+    <nav class="kit-indice" aria-label="Secções do kit">
+      <a class="kit-indice__ligacao" href="#temas"><span class="kit-indice__numero">01</span> Cores e temas</a>
+      <a class="kit-indice__ligacao" href="#tipografia"><span class="kit-indice__numero">02</span> Tipografia</a>
+      <a class="kit-indice__ligacao" href="#botoes"><span class="kit-indice__numero">03</span> Botões</a>
+      <a class="kit-indice__ligacao" href="#formularios"><span class="kit-indice__numero">04</span> Formulários</a>
+      <a class="kit-indice__ligacao" href="#etiquetas"><span class="kit-indice__numero">05</span> Etiquetas e alertas</a>
+      <a class="kit-indice__ligacao" href="#cartoes"><span class="kit-indice__numero">06</span> Cartões</a>
+      <a class="kit-indice__ligacao" href="#estados"><span class="kit-indice__numero">07</span> Estados</a>
+      <a class="kit-indice__ligacao" href="#mascotes"><span class="kit-indice__numero">08</span> Mascotes</a>
+    </nav>
+
+    <!-- ====================================================================
+         01 · CORES E TEMAS
+         ==================================================================== -->
+    <section class="kit-seccao" id="temas" aria-labelledby="temas-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">01 · Identidade</p>
+        <h2 class="vo-titulo-seccao" id="temas-titulo">Cores e temas</h2>
+        <p class="vo-texto vo-texto--secundario">A mesma interface muda de claro para escuro sem trocar de componentes. O tema segue o dispositivo por omissão, incluindo no login, e só se muda em Definições &gt; Aparência.</p>
+      </header>
+
+      <div class="vo-grelha">
+        <!-- Paleta e proporção -->
+        <article class="vo-cartao vo-grelha__dois-tercos" aria-labelledby="paleta-titulo">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Paleta</p>
+              <h3 class="vo-titulo-cartao" id="paleta-titulo">Quatro cores de marca</h3>
+            </div>
+            <span class="vo-etiqueta">Fixas</span>
+          </div>
+
+          <ul class="kit-paleta">
+            <li class="kit-cor">
+              <span class="kit-cor__amostra kit-cor__amostra--branco" aria-hidden="true"></span>
+              <div class="kit-cor__texto">
+                <p class="vo-rotulo">Branco</p>
+                <p class="vo-legenda vo-numeros">#FFFFFF · fundo no claro</p>
+              </div>
+            </li>
+            <li class="kit-cor">
+              <span class="kit-cor__amostra kit-cor__amostra--preto" aria-hidden="true"></span>
+              <div class="kit-cor__texto">
+                <p class="vo-rotulo">Preto</p>
+                <p class="vo-legenda vo-numeros">#0D0D0D · fundo no escuro</p>
+              </div>
+            </li>
+            <li class="kit-cor">
+              <span class="kit-cor__amostra kit-cor__amostra--violeta" aria-hidden="true"></span>
+              <div class="kit-cor__texto">
+                <p class="vo-rotulo">Violeta</p>
+                <p class="vo-legenda vo-numeros">#613DC1 · ação no claro</p>
+              </div>
+            </li>
+            <li class="kit-cor">
+              <span class="kit-cor__amostra kit-cor__amostra--lima" aria-hidden="true"></span>
+              <div class="kit-cor__texto">
+                <p class="vo-rotulo">Lima</p>
+                <p class="vo-legenda vo-numeros">#D7F204 · ação no escuro</p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Tons semânticos e nota de aprovação -->
+          <div class="kit-semanticos" aria-label="Tons semânticos">
+            <span class="kit-sema kit-sema--erro"><span class="vo-icone vo-icone--p" data-icone="alerta" aria-hidden="true"></span>Erro</span>
+            <span class="kit-sema kit-sema--aviso"><span class="vo-icone vo-icone--p" data-icone="aviso" aria-hidden="true"></span>Aviso</span>
+            <span class="vo-etiqueta vo-etiqueta--sucesso">Sucesso · lima</span>
+          </div>
+          <div class="vo-alerta vo-alerta--info" role="note">
+            <span class="vo-icone vo-alerta__icone" data-icone="info" aria-hidden="true"></span>
+            <div class="vo-alerta__conteudo">
+              <p class="vo-alerta__titulo">Tons de erro e aviso aprovados</p>
+              <p class="vo-alerta__texto">O vermelho e o âmbar dos estados foram aprovados pela UX. Mudam apenas em variaveis.css e tema-escuro.css.</p>
+            </div>
+          </div>
+
+          <!-- Proporção de cor por ecrã -->
+          <div class="kit-proporcao">
+            <p class="vo-legenda">Proporção por ecrã</p>
+            <div class="kit-proporcao__barra" role="img" aria-label="80 por cento neutro, 15 por cento violeta, 5 por cento lima">
+              <span class="kit-proporcao__neutro"></span>
+              <span class="kit-proporcao__violeta"></span>
+              <span class="kit-proporcao__lima"></span>
+            </div>
+            <ul class="kit-proporcao__legenda">
+              <li><span class="kit-ponto kit-ponto--neutro" aria-hidden="true"></span>80% neutro</li>
+              <li><span class="kit-ponto kit-ponto--violeta" aria-hidden="true"></span>15% violeta</li>
+              <li><span class="kit-ponto kit-ponto--lima" aria-hidden="true"></span>5% lima</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Aparência: as três opções de tema -->
+        <article class="vo-cartao vo-grelha__terco" aria-labelledby="aparencia-titulo">
+          <div class="vo-cartao__cabecalho">
+            <p class="vo-sobretitulo">Tema</p>
+            <h3 class="vo-titulo-cartao" id="aparencia-titulo">Aparência</h3>
+          </div>
+
+          <fieldset class="kit-aparencia">
+            <legend class="vo-visualmente-oculto">Escolher aparência</legend>
+            <div class="kit-aparencia__opcoes">
+              <label class="kit-aparencia__opcao">
+                <input type="radio" name="tema-aparencia" value="dispositivo" data-tema-opcao>
+                <span class="kit-aparencia__cartao">
+                  <span class="vo-icone" data-icone="monitor" aria-hidden="true"></span>
+                  <span class="kit-aparencia__texto">
+                    <strong>Igual ao dispositivo</strong>
+                    <span class="vo-legenda">Segue o tema do telemóvel ou computador.</span>
+                  </span>
+                  <span class="kit-aparencia__marca" aria-hidden="true"><span class="vo-icone" data-icone="check"></span></span>
+                </span>
+              </label>
+              <label class="kit-aparencia__opcao">
+                <input type="radio" name="tema-aparencia" value="claro" data-tema-opcao>
+                <span class="kit-aparencia__cartao">
+                  <span class="vo-icone" data-icone="sol" aria-hidden="true"></span>
+                  <span class="kit-aparencia__texto">
+                    <strong>Claro</strong>
+                    <span class="vo-legenda">Fundo branco, texto preto e botão violeta.</span>
+                  </span>
+                  <span class="kit-aparencia__marca" aria-hidden="true"><span class="vo-icone" data-icone="check"></span></span>
+                </span>
+              </label>
+              <label class="kit-aparencia__opcao">
+                <input type="radio" name="tema-aparencia" value="escuro" data-tema-opcao>
+                <span class="kit-aparencia__cartao">
+                  <span class="vo-icone" data-icone="lua" aria-hidden="true"></span>
+                  <span class="kit-aparencia__texto">
+                    <strong>Escuro</strong>
+                    <span class="vo-legenda">Fundo preto, texto branco e botão lima.</span>
+                  </span>
+                  <span class="kit-aparencia__marca" aria-hidden="true"><span class="vo-icone" data-icone="check"></span></span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="kit-leitura" role="status" aria-live="polite">
+            <p class="vo-legenda">Preferência: <strong data-tema-preferencia-atual>Igual ao dispositivo</strong></p>
+            <p class="vo-legenda">Tema em uso: <strong data-tema-atual>Claro</strong></p>
+          </div>
+          <p class="vo-legenda">A escolha fica guardada neste navegador. Sem escolha, a VO segue o dispositivo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 · TIPOGRAFIA
+         ==================================================================== -->
+    <section class="kit-seccao" id="tipografia" aria-labelledby="tipografia-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">02 · Texto</p>
+        <h2 class="vo-titulo-seccao" id="tipografia-titulo">Tipografia</h2>
+        <p class="vo-texto vo-texto--secundario">Space Grotesk em toda a plataforma, guardada em assets/fontes com font-display: swap. Tamanhos em rem, para o texto acompanhar o tamanho de letra escolhido.</p>
+      </header>
+
+      <article class="vo-cartao">
+        <div class="kit-tipo-lista">
+          <div class="kit-tipo-linha">
+            <p class="vo-titulo-pagina">Encontre o próximo passo.</p>
+            <p class="kit-tipo-meta"><strong>Título da página</strong><span>28px → 40px · peso 700 · linha 1,2</span></p>
+          </div>
+          <div class="kit-tipo-linha">
+            <p class="vo-titulo-seccao">Vagas sugeridas para si</p>
+            <p class="kit-tipo-meta"><strong>Título de secção</strong><span>20px → 24px · peso 600 · linha 1,3</span></p>
+          </div>
+          <div class="kit-tipo-linha">
+            <p class="vo-titulo-cartao">Técnico de Suporte Informático</p>
+            <p class="kit-tipo-meta"><strong>Título de cartão</strong><span>18px · peso 600 · linha 1,3</span></p>
+          </div>
+          <div class="kit-tipo-linha">
+            <p class="vo-texto">A VO liga empresas a profissionais em Angola. Texto simples, legível e que se pode aumentar.</p>
+            <p class="kit-tipo-meta"><strong>Texto e campos</strong><span>16px · peso 400 · linha 1,5</span></p>
+          </div>
+          <div class="kit-tipo-linha">
+            <p class="vo-rotulo">Nome completo</p>
+            <p class="kit-tipo-meta"><strong>Rótulo e botão</strong><span>14–16px · peso 500 · linha 1,4</span></p>
+          </div>
+          <div class="kit-tipo-linha">
+            <p class="vo-legenda">Guardado automaticamente às 14:32.</p>
+            <p class="kit-tipo-meta"><strong>Legenda (mínimo)</strong><span>13px · peso 400 · linha 1,4</span></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         03 · BOTÕES
+         ==================================================================== -->
+    <section class="kit-seccao" id="botoes" aria-labelledby="botoes-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">03 · Ação</p>
+        <h2 class="vo-titulo-seccao" id="botoes-titulo">Botões</h2>
+        <p class="vo-texto vo-texto--secundario">Um só botão principal por ecrã. Os restantes usam o estilo secundário ou fantasma. Todos têm 48px de altura mínima, exceto o botão pequeno, que mantém 44px de alvo de toque.</p>
+      </header>
+
+      <article class="vo-cartao">
+        <div class="kit-amostras">
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Principal</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--principal" type="button">Continuar <span class="vo-icone" data-icone="avancar" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Secundário</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--secundario" type="button"><span class="vo-icone" data-icone="voltar" aria-hidden="true"></span> Voltar</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Fantasma</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--fantasma" type="button">Saltar por agora</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Perigo</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--perigo" type="button">Cancelar vaga</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Pequeno</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--secundario vo-botao--pequeno" type="button">Ver perfil</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Só ícone</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao-icone vo-botao-icone--contorno" type="button" aria-label="Pesquisar">
+                <span class="vo-icone" data-icone="pesquisa" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Em curso · bloqueado</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--principal" type="button" aria-busy="true" aria-disabled="true">
+                <span class="vo-icone" data-icone="carregando" aria-hidden="true"></span> A entrar...
+              </button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Desativado</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--principal" type="button" disabled>Continuar</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Bloco · largura total</p>
+            <div class="kit-amostra__conteudo">
+              <button class="vo-botao vo-botao--principal vo-botao--bloco" type="button">Entrar na VO</button>
+            </div>
+          </div>
+          <div class="kit-amostra">
+            <p class="kit-amostra__rotulo">Ligação de texto</p>
+            <div class="kit-amostra__conteudo">
+              <a class="vo-ligacao" href="#formularios">Esqueci-me da palavra-passe</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         04 · FORMULÁRIOS
+         ==================================================================== -->
+    <section class="kit-seccao" id="formularios" aria-labelledby="formularios-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">04 · Entrada de dados</p>
+        <h2 class="vo-titulo-seccao" id="formularios-titulo">Formulários</h2>
+        <p class="vo-texto vo-texto--secundario">Rótulo sempre visível, ajuda por baixo e erro junto ao campo com ícone e texto. Os campos têm 48px de altura e 12px de canto.</p>
+      </header>
+
+      <article class="vo-cartao">
+        <div class="vo-cartao__topo">
+          <div class="vo-cartao__cabecalho">
+            <p class="vo-sobretitulo">Formulário completo</p>
+            <h3 class="vo-titulo-cartao">Campos, ajuda e erros</h3>
+          </div>
+        </div>
+
+        <form class="vo-formulario" data-formulario-kit novalidate>
+          <div class="kit-formulario__grelha">
+            <!-- Campo de texto normal -->
+            <div class="vo-campo">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-nome">Nome completo</label>
+              <input class="vo-controlo" id="kit-nome" name="nome" type="text" autocomplete="name" placeholder="O seu nome completo" aria-describedby="kit-nome-ajuda">
+              <p class="vo-ajuda" id="kit-nome-ajuda">Aparece no perfil público.</p>
+            </div>
+
+            <!-- Campo com erro: aria-invalid, ícone e texto -->
+            <div class="vo-campo vo-campo--erro">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-email">E-mail</label>
+              <input class="vo-controlo" id="kit-email" name="email" type="email" autocomplete="email" value="ana@" aria-invalid="true" aria-describedby="kit-email-erro">
+              <p class="vo-erro-campo" id="kit-email-erro">
+                <span class="vo-icone" data-icone="alerta" aria-hidden="true"></span>
+                Escreva um e-mail válido, como nome@email.com.
+              </p>
+            </div>
+
+            <!-- Palavra-passe com mostrar/ocultar -->
+            <div class="vo-campo">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-senha">Palavra-passe</label>
+              <div class="vo-campo-senha">
+                <input class="vo-controlo" id="kit-senha" name="senha" type="password" autocomplete="off" placeholder="A sua palavra-passe">
+                <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="kit-senha" aria-pressed="false" aria-label="Mostrar palavra-passe">
+                  <span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span>
+                  <span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="vo-ajuda">Use o botão do olho para mostrar ou ocultar.</p>
+            </div>
+
+            <!-- Lista pendente -->
+            <div class="vo-campo">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-provincia">Província</label>
+              <div class="vo-select">
+                <select class="vo-controlo" id="kit-provincia" name="provincia">
+                  <option value="">Escolha uma província</option>
+                  <option value="benguela">Benguela</option>
+                  <option value="huambo">Huambo</option>
+                  <option value="luanda">Luanda</option>
+                </select>
+                <span class="vo-select__seta vo-icone" data-icone="seta-baixo" aria-hidden="true"></span>
+              </div>
+              <p class="vo-ajuda">Escolha a província onde vive.</p>
+            </div>
+
+            <!-- Caixa de texto longo -->
+            <div class="vo-campo kit-formulario__largo">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-descricao">Descrição <span class="vo-campo__opcional">(opcional)</span></label>
+              <textarea class="vo-controlo" id="kit-descricao" name="descricao" rows="3" placeholder="Descreva a sua experiência e o que procura."></textarea>
+            </div>
+
+            <!-- Escolha segmentada (ex.: E-mail | Telefone) -->
+            <fieldset class="vo-campo kit-formulario__largo">
+              <legend class="vo-campo__rotulo vo-rotulo">Como prefere ser contactado?</legend>
+              <div class="vo-segmentado">
+                <div class="vo-segmentado__opcoes">
+                  <label class="vo-segmentado__opcao">
+                    <input type="radio" name="kit-contacto" value="email" checked>
+                    <span class="vo-segmentado__rotulo">
+                      <span class="vo-icone" data-icone="correio" aria-hidden="true"></span> E-mail
+                    </span>
+                  </label>
+                  <label class="vo-segmentado__opcao">
+                    <input type="radio" name="kit-contacto" value="telefone">
+                    <span class="vo-segmentado__rotulo">
+                      <span class="vo-icone" data-icone="telefone" aria-hidden="true"></span> Telefone
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Campo desativado -->
+            <div class="vo-campo">
+              <label class="vo-campo__rotulo vo-rotulo" for="kit-desativado">Campo desativado</label>
+              <input class="vo-controlo" id="kit-desativado" type="text" value="Não editável" disabled>
+              <p class="vo-ajuda">Estado desativado, sem brilho nem cor principal.</p>
+            </div>
+
+            <!-- Caixas de verificação -->
+            <fieldset class="vo-campo">
+              <legend class="vo-campo__rotulo vo-rotulo">Confirmações</legend>
+              <div class="vo-verificacoes">
+                <label class="vo-verificacao">
+                  <input type="checkbox" name="kit-termos" checked>
+                  <span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check"></span></span>
+                  <span class="vo-verificacao__texto">Aceito os termos e a política de privacidade.</span>
+                </label>
+                <label class="vo-verificacao">
+                  <input type="checkbox" name="kit-avisos">
+                  <span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check"></span></span>
+                  <span class="vo-verificacao__texto">Quero receber avisos por e-mail.</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Botões de rádio -->
+            <fieldset class="vo-campo kit-formulario__largo">
+              <legend class="vo-campo__rotulo vo-rotulo">Disponibilidade</legend>
+              <div class="vo-fileira">
+                <label class="vo-verificacao vo-verificacao--radio">
+                  <input type="radio" name="kit-disponibilidade" value="tempo-integral" checked>
+                  <span class="vo-verificacao__marca" aria-hidden="true"></span>
+                  <span class="vo-verificacao__texto">Tempo integral</span>
+                </label>
+                <label class="vo-verificacao vo-verificacao--radio">
+                  <input type="radio" name="kit-disponibilidade" value="freelance">
+                  <span class="vo-verificacao__marca" aria-hidden="true"></span>
+                  <span class="vo-verificacao__texto">Freelance</span>
+                </label>
+                <label class="vo-verificacao vo-verificacao--radio">
+                  <input type="radio" name="kit-disponibilidade" value="tempo-parcial">
+                  <span class="vo-verificacao__marca" aria-hidden="true"></span>
+                  <span class="vo-verificacao__texto">Tempo parcial</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Ações do formulário -->
+          <div class="vo-formulario__acoes">
+            <button class="vo-botao vo-botao--principal" type="submit">Continuar <span class="vo-icone" data-icone="avancar" aria-hidden="true"></span></button>
+            <button class="vo-botao vo-botao--secundario" type="button">Voltar</button>
+          </div>
+          <p class="vo-legenda" role="status" data-estado-formulario>Nada é guardado nem enviado nesta página.</p>
+        </form>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         05 · ETIQUETAS, ALERTAS E PROGRESSO
+         ==================================================================== -->
+    <section class="kit-seccao" id="etiquetas" aria-labelledby="etiquetas-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">05 · Estados e destaque</p>
+        <h2 class="vo-titulo-seccao" id="etiquetas-titulo">Etiquetas, alertas e progresso</h2>
+        <p class="vo-texto vo-texto--secundario">Etiquetas curtas para estados e palavras-chave. Alertas sempre com ícone e texto. A barra de progresso é violeta no claro e lima no escuro.</p>
+      </header>
+
+      <div class="vo-grelha">
+        <!-- Etiquetas -->
+        <article class="vo-cartao vo-grelha__metade" aria-labelledby="etiquetas-cartao-titulo">
+          <div class="vo-cartao__cabecalho">
+            <p class="vo-sobretitulo">Etiquetas</p>
+            <h3 class="vo-titulo-cartao" id="etiquetas-cartao-titulo">Variações e estados</h3>
+          </div>
+          <ul class="kit-miniaturas">
+            <li>
+              <span class="vo-legenda">Neutra</span>
+              <span class="vo-etiqueta">Presencial</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Selecionada</span>
+              <span class="vo-etiqueta vo-etiqueta--selecionada">Tempo integral</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Selo "Novo"</span>
+              <span class="vo-selo">Novo</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Sucesso</span>
+              <span class="vo-etiqueta vo-etiqueta--sucesso"><span class="vo-icone vo-icone--p" data-icone="check" aria-hidden="true"></span> Aprovada</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Erro</span>
+              <span class="vo-etiqueta vo-etiqueta--erro">Não selecionada</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Aviso</span>
+              <span class="vo-etiqueta vo-etiqueta--aviso">Por confirmar</span>
+            </li>
+            <li>
+              <span class="vo-legenda">Com ponto</span>
+              <span class="vo-etiqueta"><span class="vo-etiqueta__ponto" aria-hidden="true"></span> Em análise</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Alertas -->
+        <article class="vo-cartao vo-grelha__metade" aria-labelledby="alertas-cartao-titulo">
+          <div class="vo-cartao__cabecalho">
+            <p class="vo-sobretitulo">Alertas</p>
+            <h3 class="vo-titulo-cartao" id="alertas-cartao-titulo">Mensagens com ícone e texto</h3>
+          </div>
+          <div class="kit-alertas">
+            <div class="vo-alerta vo-alerta--sucesso" role="status">
+              <span class="vo-icone vo-alerta__icone" data-icone="sucesso" aria-hidden="true"></span>
+              <div class="vo-alerta__conteudo">
+                <p class="vo-alerta__titulo">Perfil guardado</p>
+                <p class="vo-alerta__texto">Os dados do perfil ficaram guardados.</p>
+              </div>
+            </div>
+            <div class="vo-alerta vo-alerta--erro" role="alert">
+              <span class="vo-icone vo-alerta__icone" data-icone="alerta" aria-hidden="true"></span>
+              <div class="vo-alerta__conteudo">
+                <p class="vo-alerta__titulo">Não foi possível guardar</p>
+                <p class="vo-alerta__texto">Verifique a ligação à internet e tente de novo.</p>
+              </div>
+            </div>
+            <div class="vo-alerta vo-alerta--aviso" role="status">
+              <span class="vo-icone vo-alerta__icone" data-icone="aviso" aria-hidden="true"></span>
+              <div class="vo-alerta__conteudo">
+                <p class="vo-alerta__titulo">Conta por confirmar</p>
+                <p class="vo-alerta__texto">Confirme o código enviado para continuar.</p>
+              </div>
+            </div>
+            <div class="vo-alerta vo-alerta--info" role="note">
+              <span class="vo-icone vo-alerta__icone" data-icone="info" aria-hidden="true"></span>
+              <div class="vo-alerta__conteudo">
+                <p class="vo-alerta__titulo">Informação</p>
+                <p class="vo-alerta__texto">Os dados ficam guardados automaticamente enquanto preenche.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Progresso -->
+        <article class="vo-cartao" aria-labelledby="progresso-cartao-titulo">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Progresso</p>
+              <h3 class="vo-titulo-cartao" id="progresso-cartao-titulo">Perfil e passos</h3>
+            </div>
+          </div>
+          <div class="vo-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Progresso do perfil">
+            <div class="vo-progresso__topo">
+              <p class="vo-progresso__rotulo">Perfil 60% completo</p>
+              <p class="vo-progresso__valor">60%</p>
+            </div>
+            <div class="vo-progresso__trilho">
+              <div class="vo-progresso__barra kit-progresso-60"></div>
+            </div>
+          </div>
+          <div class="vo-progresso vo-progresso--fina" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" aria-label="Progresso dos passos">
+            <div class="vo-progresso__topo">
+              <p class="vo-progresso__rotulo">Passo 5 de 13</p>
+              <p class="vo-progresso__valor">38%</p>
+            </div>
+            <div class="vo-progresso__trilho">
+              <div class="vo-progresso__barra kit-progresso-38"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 · CARTÕES (AMOSTRAS DE COMPOSIÇÃO)
+         ==================================================================== -->
+    <section class="kit-seccao" id="cartoes" aria-labelledby="cartoes-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">06 · Cartões · amostras</p>
+        <h2 class="vo-titulo-seccao" id="cartoes-titulo">Cartões reutilizáveis</h2>
+        <p class="vo-texto vo-texto--secundario">O mesmo painel base serve para vagas, perfis e candidaturas. As amostras abaixo mostram a composição do componente.</p>
+      </header>
+
+      <div class="vo-grelha-cartoes">
+        <!-- Cartão de vaga -->
+        <article class="vo-cartao vo-cartao--interativo" aria-labelledby="amostra-vaga-titulo">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Vaga · amostra</p>
+              <h3 class="vo-titulo-cartao" id="amostra-vaga-titulo">Técnico de Suporte Informático</h3>
+              <p class="vo-legenda">Nome da empresa · Luanda, Luanda</p>
+            </div>
+            <span class="vo-selo">Amostra</span>
+          </div>
+          <div class="vo-cartao__corpo">
+            <div class="vo-fileira">
+              <span class="vo-etiqueta"><span class="vo-icone vo-icone--p" data-icone="local" aria-hidden="true"></span> Presencial</span>
+              <span class="vo-etiqueta"><span class="vo-icone vo-icone--p" data-icone="relogio" aria-hidden="true"></span> Tempo integral</span>
+            </div>
+            <p class="vo-texto vo-texto--secundario">Apoio a utilizadores, redes simples e manutenção de equipamentos. Texto de amostra do cartão.</p>
+            <div class="vo-fileira">
+              <span class="vo-etiqueta vo-etiqueta--selecionada">Redes</span>
+              <span class="vo-etiqueta">Windows</span>
+              <span class="vo-etiqueta">Atendimento</span>
+            </div>
+          </div>
+          <div class="vo-cartao__rodape">
+            <span class="vo-legenda">Salário: A combinar</span>
+            <span class="vo-legenda">Publicada há 30 dias</span>
+          </div>
+        </article>
+
+        <!-- Cartão de perfil -->
+        <article class="vo-cartao" aria-labelledby="amostra-perfil-titulo">
+          <div class="kit-cartao-topo">
+            <span class="vo-avatar vo-avatar--g" aria-hidden="true">NP</span>
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Perfil público · amostra</p>
+              <h3 class="vo-titulo-cartao" id="amostra-perfil-titulo">Nome do profissional</h3>
+              <p class="vo-legenda">@nome-profissional · Benguela, Benguela</p>
+            </div>
+          </div>
+          <div class="vo-cartao__corpo">
+            <p class="vo-texto vo-texto--secundario">Apresentação curta do profissional, com experiência em apoio técnico e redes simples.</p>
+            <div class="vo-fileira">
+              <span class="vo-etiqueta vo-etiqueta--selecionada">Suporte técnico</span>
+              <span class="vo-etiqueta">Redes</span>
+              <span class="vo-etiqueta">Atendimento</span>
+            </div>
+          </div>
+          <div class="vo-cartao__rodape">
+            <span class="vo-legenda">Disponibilidade: Tempo integral</span>
+            <a class="vo-ligacao" href="#cartoes">Ver perfil</a>
+          </div>
+        </article>
+
+        <!-- Cartão de candidatura -->
+        <article class="vo-cartao" aria-labelledby="amostra-candidatura-titulo">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Candidatura · amostra</p>
+              <h3 class="vo-titulo-cartao" id="amostra-candidatura-titulo">Técnico de Suporte Informático</h3>
+              <p class="vo-legenda">Nome da empresa</p>
+            </div>
+            <span class="vo-selo">Amostra</span>
+          </div>
+          <div class="vo-cartao__corpo">
+            <div class="vo-fileira">
+              <span class="vo-etiqueta"><span class="vo-etiqueta__ponto" aria-hidden="true"></span> Em análise</span>
+              <span class="vo-legenda">Atualizada hoje</span>
+            </div>
+            <p class="vo-texto vo-texto--secundario">A sua candidatura foi recebida e está a ser analisada pela empresa.</p>
+          </div>
+          <div class="vo-cartao__rodape">
+            <span class="vo-legenda">Candidatura enviada</span>
+            <a class="vo-ligacao" href="#cartoes">Ver candidatura</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 · ESTADOS DE ECRÃ
+         ==================================================================== -->
+    <section class="kit-seccao" id="estados" aria-labelledby="estados-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">07 · Todos os ecrãs</p>
+        <h2 class="vo-titulo-seccao" id="estados-titulo">Carregamento, vazio, erro e sucesso</h2>
+        <p class="vo-texto vo-texto--secundario">Nenhum ecrã fica em branco. Estes quatro blocos cobrem os estados de base e serão reutilizados em todas as páginas.</p>
+      </header>
+
+      <div class="vo-grelha">
+        <!-- Carregamento -->
+        <div class="vo-grelha__metade">
+          <div class="vo-estado vo-estado--carregando" role="status" aria-live="polite">
+            <span class="vo-estado__icone" aria-hidden="true">
+              <span class="vo-icone" data-icone="carregando"></span>
+            </span>
+            <h3 class="vo-titulo-cartao">A carregar vagas...</h3>
+            <p class="vo-estado__texto">O conteúdo aparece assim que estiver pronto.</p>
+            <div class="kit-esqueletos" aria-hidden="true">
+              <span class="vo-esqueleto vo-esqueleto--titulo"></span>
+              <span class="vo-esqueleto vo-esqueleto--texto"></span>
+              <span class="vo-esqueleto vo-esqueleto--texto vo-esqueleto--curto"></span>
+              <span class="vo-esqueleto vo-esqueleto--cartao"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vazio -->
+        <div class="vo-grelha__metade">
+          <div class="vo-estado">
+            <span class="vo-estado__icone" aria-hidden="true">
+              <span class="vo-icone" data-icone="ficheiros"></span>
+            </span>
+            <h3 class="vo-titulo-cartao">Ainda não tem candidaturas</h3>
+            <p class="vo-estado__texto">Quando se candidatar a uma vaga, o acompanhamento aparece aqui.</p>
+            <div class="vo-estado__acoes">
+              <a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="#cartoes">Explorar vagas</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Erro -->
+        <div class="vo-grelha__metade">
+          <div class="vo-estado vo-estado--erro" role="alert">
+            <span class="vo-estado__icone" aria-hidden="true">
+              <span class="vo-icone" data-icone="sem-rede"></span>
+            </span>
+            <h3 class="vo-titulo-cartao">Não foi possível carregar</h3>
+            <p class="vo-estado__texto">Verifique a ligação à internet e tente de novo.</p>
+            <div class="vo-estado__acoes">
+              <button class="vo-botao vo-botao--secundario vo-botao--pequeno" type="button">
+                <span class="vo-icone" data-icone="atualizar" aria-hidden="true"></span> Tentar de novo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sucesso -->
+        <div class="vo-grelha__metade">
+          <div class="vo-estado vo-estado--sucesso" role="status">
+            <span class="vo-estado__icone" aria-hidden="true">
+              <span class="vo-icone" data-icone="sucesso"></span>
+            </span>
+            <h3 class="vo-titulo-cartao">Tudo pronto</h3>
+            <p class="vo-estado__texto">A ação foi concluída com sucesso.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 · MASCOTES
+         ==================================================================== -->
+    <section class="kit-seccao" id="mascotes" aria-labelledby="mascotes-titulo">
+      <header class="kit-seccao__cabecalho">
+        <p class="vo-sobretitulo">08 · Mascotes</p>
+        <h2 class="vo-titulo-seccao" id="mascotes-titulo">As seis ilustrações da VO</h2>
+        <p class="vo-texto vo-texto--secundario">Cada mascote tem um contexto próprio e, em cada ecrã do produto, aparece apenas um, com a mensagem em texto ao lado. Nesta página de trabalho aparecem juntos para revisão, tal como foram entregues e sem alterações.</p>
+      </header>
+
+      <div class="kit-mascotes">
+        <!-- Mascote do login: ecrã de login, 280 px no computador e 160 px no telemóvel -->
+        <article class="kit-mascote" aria-labelledby="mascote-login-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="login" tamanho="boas-vindas"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Tela de login</p>
+            <h3 class="vo-titulo-cartao" id="mascote-login-titulo">Boas-vindas</h3>
+            <p class="vo-legenda"><code>tipo="login"</code> · 280 px no computador · 160 px no telemóvel. Só aparece antes de iniciar sessão.</p>
+          </div>
+        </article>
+
+        <!-- Boas-vindas: escolha do tipo de conta e primeiro Início de conta nova -->
+        <article class="kit-mascote" aria-labelledby="mascote-boas-vindas-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="boas-vindas"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Boas-vindas</p>
+            <h3 class="vo-titulo-cartao" id="mascote-boas-vindas-titulo">Primeiro Início</h3>
+            <p class="vo-legenda"><code>tipo="boas-vindas"</code> · 160 px no telemóvel · 280 px no computador. Escolha do tipo de conta e primeiro Início de uma conta nova.</p>
+          </div>
+        </article>
+
+        <!-- Sucesso: conta confirmada, candidatura enviada, vaga publicada, entrevista confirmada -->
+        <article class="kit-mascote" aria-labelledby="mascote-sucesso-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="sucesso"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Sucesso</p>
+            <h3 class="vo-titulo-cartao" id="mascote-sucesso-titulo">Confirmações</h3>
+            <p class="vo-legenda"><code>tipo="sucesso"</code> · 120 px. Conta confirmada, candidatura enviada, vaga publicada e entrevista confirmada.</p>
+          </div>
+        </article>
+
+        <!-- Assistente: dicas do SIC, seletor inteligente e "Perfil X% completo" -->
+        <article class="kit-mascote" aria-labelledby="mascote-assistente-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="assistente"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Assistente</p>
+            <h3 class="vo-titulo-cartao" id="mascote-assistente-titulo">Dicas e ajuda</h3>
+            <p class="vo-legenda"><code>tipo="assistente"</code> · 64 px em dicas ao lado do campo. Dicas do SIC ao profissional, seletor inteligente e «Perfil X% completo».</p>
+          </div>
+        </article>
+
+        <!-- Conquista: perfil completo pela primeira vez e candidatura aprovada -->
+        <article class="kit-mascote" aria-labelledby="mascote-conquista-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="conquista"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Conquista</p>
+            <h3 class="vo-titulo-cartao" id="mascote-conquista-titulo">Celebração</h3>
+            <p class="vo-legenda"><code>tipo="conquista"</code> · 120 px. Perfil completo pela primeira vez e candidatura aprovada.</p>
+          </div>
+        </article>
+
+        <!-- Dúvida: ajuda, ecrãs vazios, pesquisa sem resultados, falha de ligação e página não encontrada -->
+        <article class="kit-mascote" aria-labelledby="mascote-duvida-titulo">
+          <div class="kit-mascote__palco">
+            <vo-mascote tipo="duvida"></vo-mascote>
+          </div>
+          <div class="kit-mascote__texto">
+            <p class="vo-sobretitulo">Dúvida</p>
+            <h3 class="vo-titulo-cartao" id="mascote-duvida-titulo">Sem resultados ou ajuda</h3>
+            <p class="vo-legenda"><code>tipo="duvida"</code> · 120 px. Ajuda, ecrãs vazios, pesquisa sem resultados, falha de ligação e página não encontrada.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tamanho dica: 64 px, ao lado de um campo ou de uma dica curta -->
+      <div class="kit-mascote-dica">
+        <vo-mascote tipo="assistente" tamanho="dica"></vo-mascote>
+        <div class="kit-mascote-dica__texto">
+          <p class="vo-sobretitulo">Tamanho dica · 64 px</p>
+          <p class="vo-texto vo-texto--secundario">Aparece ao lado de um campo ou de uma dica curta, como nas dicas do SIC ao profissional e no seletor inteligente.</p>
+        </div>
+      </div>
+
+      <div class="vo-alerta vo-alerta--info" role="note">
+        <span class="vo-icone vo-alerta__icone" data-icone="info" aria-hidden="true"></span>
+        <div class="vo-alerta__conteudo">
+          <p class="vo-alerta__titulo">Só com sessão iniciada</p>
+          <p class="vo-alerta__texto">O mascote de login aparece apenas antes de iniciar sessão. Os restantes cinco só aparecem depois de a pessoa entrar na conta. Tamanhos: 64 px nas dicas, 120 px em avisos, 160 px no telemóvel e 280 px no computador em login e boas-vindas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       RODAPÉ DO KIT
+       ====================================================================== -->
+  <footer class="vo-container">
+    <div class="kit-rodape">
+      <vo-logotipo tamanho="compacto"></vo-logotipo>
+      <div class="kit-rodape__texto">
+        <p class="vo-legenda"><strong>VO · Kit de base · Etapa 1 de 7</strong> · Aguarda aprovação para avançar para o login.</p>
+        <p class="vo-legenda">Documento de trabalho interno · Componentes e variáveis</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

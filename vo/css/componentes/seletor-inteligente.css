@@ -1,0 +1,129 @@
+/* ==========================================================================
+   SELETOR INTELIGENTE
+   O que trata: seletor único para área, profissão, habilidades e tipo de vaga.
+   Onde é usado: passos do profissional (5, 6, 9, 11) e do recrutador (3, 6).
+   O que se pode mudar: medidas em variaveis.css; comportamento em
+                 js/componentes/seletor-inteligente.js; lista em dados-temporarios/catalogo.js.
+   Passos: 1. sugestões; 2. "Outra" abre a lista completa com pesquisa;
+           3. "Adicionar «texto»" quando não está na lista; 4. escolhido visível, com remover.
+   ========================================================================== */
+vo-seletor-inteligente { display: grid; gap: var(--esp-4); }
+
+/* Sugestões: opções grandes que se escolhem com um toque */
+.vo-seletor__sugestoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+.vo-seletor__opcao { position: relative; display: grid; min-width: 0; cursor: pointer; }
+.vo-seletor__opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vo-seletor__rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alt-campo);
+  padding-inline: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-size: var(--fs-texto);
+  line-height: var(--lh-texto);
+  transition: background-color var(--duracao), color var(--duracao), border-color var(--duracao);
+}
+.vo-seletor__rotulo .vo-icone { color: transparent; }
+.vo-seletor__opcao input:checked + .vo-seletor__rotulo {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+}
+.vo-seletor__opcao input:checked + .vo-seletor__rotulo .vo-icone { color: var(--cor-selecionado-texto); }
+.vo-seletor__opcao input:focus-visible + .vo-seletor__rotulo {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Botão "Outra": secundário e pequeno */
+.vo-seletor__outra { justify-self: start; }
+
+/* Lista completa com pesquisa */
+.vo-seletor__lista {
+  display: grid;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+.vo-seletor__resultados {
+  display: grid;
+  align-content: start;
+  gap: var(--esp-1);
+  max-height: 16rem;
+  overflow-y: auto;
+}
+.vo-seletor__linha {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  width: 100%;
+  min-height: var(--alt-campo);
+  padding-inline: var(--esp-3);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto);
+  text-align: left;
+  transition: background-color var(--duracao);
+}
+@media (hover: hover) {
+  .vo-seletor__linha:hover { background: var(--cor-relevo); }
+}
+.vo-seletor__linha .vo-icone { color: transparent; }
+.vo-seletor__linha[aria-selected="true"] { background: var(--cor-acao-suave); font-weight: 600; }
+.vo-seletor__linha[aria-selected="true"] .vo-icone { color: var(--cor-texto); }
+.vo-seletor__linha--secção { min-height: var(--alvo-toque); color: var(--cor-texto-2); font-size: var(--fs-legenda); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.vo-seletor__vazio { color: var(--cor-texto-2); padding: var(--esp-3); }
+
+/* "Adicionar «texto»": aparece quando o que foi escrito não está na lista */
+.vo-seletor__adicionar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-2);
+  padding-left: var(--esp-4);
+  border: var(--borda-fina) dashed var(--cor-campo-borda);
+  border-radius: var(--raio-campo);
+}
+.vo-seletor__adicionar-texto { min-width: 0; overflow-wrap: anywhere; color: var(--cor-texto-2); font-size: var(--fs-rotulo); }
+
+/* Escolhidos: ficam visíveis, com opção de remover */
+.vo-seletor__escolhidos { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.vo-seletor__escolhido {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding-left: var(--esp-3);
+  border-radius: var(--raio-campo);
+  background: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+}
+.vo-seletor__escolhido-texto { overflow-wrap: anywhere; }
+.vo-seletor__remover {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border-radius: var(--raio-campo);
+  color: var(--cor-selecionado-texto);
+}
+@media (hover: hover) {
+  .vo-seletor__remover:hover { background: var(--cor-sombra-sobre-realce); }
+}

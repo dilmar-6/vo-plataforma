@@ -1,0 +1,145 @@
+/* ==========================================================================
+   FICHAS
+   O que trata: as partes comuns das fichas de vaga, candidatura, perfil e empresa —
+                 cabeçalho, grupos, requisitos (com os destacados pela empresa), linhas
+                 de dados, texto longo, histórico de estados e o bloco da entrevista.
+   Onde é usado: ambiente do profissional e do recrutador (js/componentes/ficha.js).
+   O que se pode mudar: as medidas; as cores vêm de variaveis.css e tema-escuro.css.
+   Regras: sem mascote dentro de fichas; os requisitos destacados vêm em primeiro.
+   ========================================================================== */
+
+/* FICHA (vaga, candidatura, perfil, empresa): cabeçalho, grupos de dados, rodapé de ações */
+.vo-ficha {
+  display: grid;
+  gap: var(--esp-5);
+}
+.vo-ficha__cabecalho {
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+.vo-ficha__cabecalho > :last-child { margin-block-end: 0; }
+.vo-ficha__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+.vo-ficha__grupo {
+  display: grid;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+.vo-ficha__grupo > h2,
+.vo-ficha__grupo > h3 { margin: 0; }
+.vo-ficha__grupo > :last-child { margin-block-end: 0; }
+
+/* Lista de requisitos: os destacados pela empresa vêm primeiro e com marca */
+.vo-requisitos {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-requisitos li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+.vo-requisitos li .vo-icone { color: var(--cor-acao); flex: none; margin-block-start: 0.15em; }
+.vo-requisitos__importante {
+  margin-inline-start: var(--esp-2);
+  padding-inline: var(--esp-2);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Linhas de dados: rótulo à esquerda, valor à direita */
+.vo-dados {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.vo-dados > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+  gap: var(--esp-3);
+  padding-block: var(--esp-3);
+  border-top: var(--borda-fina) solid var(--cor-cartao-borda);
+}
+.vo-dados > div:first-child { border-top: 0; }
+.vo-dados dt { color: var(--cor-texto-2); font-size: var(--fs-rotulo); line-height: var(--lh-rotulo); }
+.vo-dados dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+/* Texto longo (descrição, biografia): mantém os parágrafos */
+.vo-texto-longo { white-space: pre-line; color: var(--cor-texto); }
+.vo-texto-longo > :last-child { margin-block-end: 0; }
+
+/* HISTÓRICO: uma linha por mudança de estado, a mais recente em cima */
+.vo-historico {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-historico li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--esp-3);
+  padding-block: var(--esp-3);
+}
+.vo-historico li::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0.375rem;
+  width: var(--borda-fina);
+  background: var(--cor-cartao-borda);
+}
+.vo-historico li:first-child::before { inset-block-start: 0.75rem; }
+.vo-historico li:last-child::before { inset-block-end: calc(100% - 0.75rem); }
+.vo-historico li:first-child:last-child::before { display: none; }
+.vo-historico__ponto {
+  position: relative;
+  z-index: 1;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-block-start: 0.375rem;
+  border-radius: 50%;
+  background: var(--cor-cartao-borda-forte);
+}
+.vo-historico li:first-child .vo-historico__ponto { background: var(--cor-acao); }
+.vo-historico__texto { color: var(--cor-texto); }
+.vo-historico__quando { color: var(--cor-texto-2); font-size: var(--fs-rotulo); line-height: var(--lh-rotulo); }
+
+/* ENTREVISTA: data, hora, local ou ligação, estado e resposta */
+.vo-entrevista {
+  display: grid;
+  gap: var(--esp-4);
+  padding: var(--esp-4);
+  border-radius: var(--raio-campo);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+}
+@media (min-width: 768px) {
+  .vo-entrevista { padding: var(--esp-5); }
+}
+.vo-entrevista__quando {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-2) var(--esp-4);
+}
+.vo-entrevista__quando .vo-valor { font-size: var(--fs-seccao); }
+.vo-entrevista__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}

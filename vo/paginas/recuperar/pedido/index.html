@@ -1,0 +1,130 @@
+<!-- ==========================================================================
+     PERDEU O TELEFONE (recuperar/pedido)
+     O que trata: pedido à equipa da VO de quem perdeu o número de telefone da conta.
+     Onde é usado: ecrã recuperar/pedido.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/publicas/recuperar-pedido.js;
+                 os estilos em css/paginas/login/fundo.css, css/paginas/login/formulario.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../../" data-acesso="publico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Pedir à equipa da VO ajuda para recuperar a conta sem o telefone.">
+  <title>Perdeu o telefone · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../../css/base/reset.css">
+  <link rel="stylesheet" href="../../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../../css/paginas/login/fundo.css">
+  <link rel="stylesheet" href="../../../css/paginas/login/formulario.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../../js/servicos/rotas.js"></script>
+  <script src="../../../js/servicos/armazenamento.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../../js/dados-temporarios/datas.js" defer></script>
+  <script src="../../../js/dados-temporarios/localidades.js" defer></script>
+  <script src="../../../js/dados-temporarios/catalogo.js" defer></script>
+  <script src="../../../js/dados-temporarios/utilizadores.js" defer></script>
+  <script src="../../../js/dados-temporarios/perfis.js" defer></script>
+  <script src="../../../js/dados-temporarios/empresas.js" defer></script>
+  <script src="../../../js/dados-temporarios/vagas.js" defer></script>
+  <script src="../../../js/dados-temporarios/candidaturas.js" defer></script>
+  <script src="../../../js/dados-temporarios/entrevistas.js" defer></script>
+  <script src="../../../js/dados-temporarios/notificacoes.js" defer></script>
+  <script src="../../../js/dados-temporarios/denuncias-pedidos.js" defer></script>
+  <script src="../../../js/servicos/dados.js" defer></script>
+  <script src="../../../js/servicos/validacao.js" defer></script>
+  <script src="../../../js/servicos/autenticacao-simulada.js" defer></script>
+  <script src="../../../js/servicos/sessao.js" defer></script>
+  <script src="../../../js/servicos/formato.js" defer></script>
+  <script src="../../../js/servicos/estados.js" defer></script>
+  <script src="../../../js/servicos/permissoes.js" defer></script>
+  <script src="../../../js/servicos/perfis.js" defer></script>
+  <script src="../../../js/servicos/vagas.js" defer></script>
+  <script src="../../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../../js/servicos/empresas.js" defer></script>
+  <script src="../../../js/servicos/avisos.js" defer></script>
+  <script src="../../../js/servicos/denuncias.js" defer></script>
+  <script src="../../../js/servicos/admin.js" defer></script>
+  <script src="../../../js/servicos/conta.js" defer></script>
+  <script src="../../../js/componentes/icones.js" defer></script>
+  <script src="../../../js/componentes/dom.js" defer></script>
+  <script src="../../../js/componentes/ui.js" defer></script>
+  <script src="../../../js/componentes/formulario.js" defer></script>
+  <script src="../../../js/componentes/contacto.js" defer></script>
+  <script src="../../../js/componentes/cartoes.js" defer></script>
+  <script src="../../../js/componentes/ficha.js" defer></script>
+  <script src="../../../js/componentes/ecra.js" defer></script>
+  <script src="../../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../../js/componentes/mascote.js" defer></script>
+  <script src="../../../js/componentes/logotipo.js" defer></script>
+  <script src="../../../js/paginas/publicas/recuperar-pedido.js" defer></script>
+</head>
+<body class="vo-app">
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="entrada-fundo">
+  <main class="entrada-painel" aria-labelledby="recuperar-pedido-titulo">
+    <div class="login-cartao">
+      <div class="login-cartao__topo">
+        <vo-logotipo></vo-logotipo>
+        <h1 class="vo-titulo-pagina login-cartao__titulo" id="recuperar-pedido-titulo">Perdeu o telefone?</h1>
+        <p class="vo-texto vo-texto--secundario">A equipa da VO pode ajudar a voltar à conta.</p>
+      </div>
+      <div data-alerta hidden></div>
+      <form class="vo-formulario" id="pedido-form" novalidate>
+        <div class="vo-campo">
+          <label class="vo-campo__rotulo vo-rotulo" for="nome">O seu nome</label>
+          <input class="vo-controlo" id="nome" name="nome" type="text" autocomplete="name">
+        </div>
+        <div class="vo-campo">
+          <label class="vo-campo__rotulo vo-rotulo" for="email">E-mail para o contactarmos</label>
+          <input class="vo-controlo" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
+          <p class="vo-ajuda">É para este e-mail que a equipa responde.</p>
+        </div>
+        <div class="vo-campo">
+          <label class="vo-campo__rotulo vo-rotulo" for="descricao">O que aconteceu</label>
+          <textarea class="vo-controlo" id="descricao" name="descricao" rows="4" maxlength="500"></textarea>
+          <p class="vo-ajuda">Diga, se se lembra, o número antigo e o nome da conta.</p>
+        </div>
+        <div class="vo-formulario__acoes">
+          <a class="vo-botao vo-botao--secundario" href="../recuperar/index.html">Voltar</a>
+            <button class="vo-botao vo-botao--principal" type="submit" data-ao-enviar="A enviar...">Enviar pedido</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

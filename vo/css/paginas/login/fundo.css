@@ -1,0 +1,26 @@
+/* ==========================================================================
+   FUNDO DO LOGIN
+   Usado em: login, recuperação de conta e registo (ecrãs de entrada).
+   Muda aqui a cor ou a imagem atrás do formulário.
+   Regra: o gradiente difuso violeta e lima só aparece no login e nas boas-vindas.
+   ========================================================================== */
+.login-fundo {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  background-color: var(--cor-fundo);
+  background-image: var(--gradiente-entrada);
+}
+
+/* ECRÃS DE ENTRADA SEM MASCOTE: recuperação, registo, conta suspensa — fundo liso */
+.entrada-fundo {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  background: var(--cor-fundo);
+}
+
+/* Computador: formulário de um lado, mascote e frase do outro */
+@media (min-width: 1024px) {
+  .login-fundo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

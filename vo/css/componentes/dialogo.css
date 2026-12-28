@@ -1,0 +1,36 @@
+/* ==========================================================================
+   DIÁLOGO DE CONFIRMAÇÃO
+   O que trata: caixa modal para pedir confirmação e motivo (cancelar vaga ou entrevista,
+                 eliminar conta, decisões do admin).
+   O que se pode mudar: medidas em variaveis.css; comportamento em js/componentes/dialogo.js.
+   Regras: nunca leva mascote; "Cancelar" fecha; a ação principal é a confirmada.
+   ========================================================================== */
+.vo-dialogo {
+  width: 100%;
+  max-width: var(--largura-form);
+  max-height: calc(100vh - var(--esp-8));
+  overflow-y: auto;
+  padding: var(--esp-5);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+}
+/* O fundo escuro atrás da caixa (::backdrop) é definido em variaveis.css */
+.vo-dialogo__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--esp-3);
+  margin-block-end: var(--esp-4);
+}
+.vo-dialogo__titulo { font-size: var(--fs-cartao); font-weight: 600; line-height: var(--lh-titulo-2); }
+.vo-dialogo__texto { color: var(--cor-texto-2); margin-block-end: var(--esp-4); }
+.vo-dialogo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--esp-3);
+  margin-block-start: var(--esp-4);
+}
+.vo-dialogo__acoes .vo-botao { flex: 1 1 10rem; }

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   MENU
+   O que trata: menu de navegação dos ambientes; barra inferior no telemóvel e tablet,
+                 menu lateral de 248px no computador.
+   Onde é usado: componente <vo-menu tipo="profissional|recrutador|admin" ativo="...">.
+   O que se pode mudar: os itens em js/componentes/menu.js; cores em variaveis.css.
+   Regras: item ativo violeta com texto branco nos dois temas; painel translúcido.
+   ========================================================================== */
+vo-menu { display: block; }
+
+/* PAINEL DO MENU: translúcido, preso ao fundo do ecrã */
+.vo-menu__painel {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  height: var(--alt-menu-inferior);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cor-translucido);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: var(--borda-fina) solid var(--cor-cartao-borda);
+}
+.vo-menu__lista { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 100%; }
+
+/* Marca e "Terminar sessão": só existem no menu lateral */
+.vo-menu__marca { display: none; }
+
+/* ITEM: ícone e legenda, alvo de 44px */
+.vo-menu__item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--esp-1);
+  min-height: var(--alvo-toque);
+  margin: var(--esp-1);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto-2);
+  font-size: var(--fs-legenda);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+  text-decoration: none;
+  transition: background-color var(--duracao), color var(--duracao);
+}
+.vo-menu__item .vo-icone { width: 1.25rem; height: 1.25rem; }
+.vo-menu__item:hover { color: var(--cor-texto); }
+
+/* ATIVO: violeta, texto branco */
+.vo-menu__item--ativo,
+.vo-menu__item--ativo:hover {
+  background: var(--cor-menu-ativo);
+  color: var(--cor-menu-ativo-texto);
+}
+
+/* Contador de notificações por cima do ícone */
+.vo-menu__contador {
+  position: absolute;
+  top: var(--esp-1);
+  left: calc(50% + var(--esp-3));
+  min-width: var(--esp-4);
+  height: var(--esp-4);
+  padding-inline: var(--esp-1);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 600;
+  line-height: var(--esp-4);
+  text-align: center;
+}
+
+/* COMPUTADOR (1024px): menu lateral de 248px, preso ao topo */
+@media (min-width: 1024px) {
+  .vo-menu__painel {
+    position: sticky;
+    top: 0;
+    inset: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-6);
+    padding: var(--esp-6) var(--esp-4);
+    border-top: 0;
+    border-inline-end: var(--borda-fina) solid var(--cor-cartao-borda);
+    overflow-y: auto;
+  }
+  .vo-menu__marca { display: flex; padding-inline: var(--esp-3); }
+  .vo-menu__lista { grid-auto-flow: row; height: auto; gap: var(--esp-1); }
+  .vo-menu__item {
+    grid-auto-flow: column;
+    justify-content: start;
+    justify-items: start;
+    align-items: center;
+    gap: var(--esp-3);
+    padding-inline: var(--esp-4);
+    font-size: var(--fs-texto);
+  }
+  .vo-menu__contador { top: 50%; left: auto; right: var(--esp-4); translate: 0 -50%; }
+  .vo-menu__fim { margin-block-start: auto; display: grid; }
+}

@@ -1,0 +1,50 @@
+/* ==========================================================================
+   FOTOGRAFIA DE PERFIL (profissional passo 1) E LOGÓTIPO DA EMPRESA (recrutador passo 1)
+   O que trata: escolha do ficheiro, pré-visualização em moldura e ajuste (zoom e posição).
+   Onde é usado: passos 1 do profissional e do recrutador.
+   O que se pode mudar: tamanho da moldura em variaveis.css; comportamento em
+                 js/componentes/foto.js.
+   Regras: pré-visualizar, ajustar e opção "Saltar".
+   ========================================================================== */
+.vo-foto { display: grid; gap: var(--esp-4); justify-items: center; text-align: center; }
+
+/* Moldura: círculo para a pessoa, quadrado arredondado para a empresa */
+.vo-foto__moldura {
+  position: relative;
+  width: 10rem;
+  height: 10rem;
+  overflow: hidden;
+  border: var(--borda-fina) dashed var(--cor-campo-borda);
+  border-radius: 50%;
+  background: var(--cor-relevo);
+  touch-action: none;
+}
+.vo-foto__moldura--empresa { border-radius: var(--raio-cartao); }
+/* A imagem enche a moldura à maneira de capa; os ajustes (mover e ampliar) aplicam-se-lhe */
+.vo-foto__moldura img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: transparent;
+  cursor: grab;
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.vo-foto__moldura--vazia { display: grid; place-items: center; color: var(--cor-texto-2); cursor: pointer; transition: border-color var(--duracao), background-color var(--duracao); }
+@media (hover: hover) {
+  .vo-foto__moldura--vazia:hover { border-color: var(--cor-campo-borda); background: var(--cor-relevo-2); }
+}
+.vo-foto__moldura--vazia .vo-icone { width: 2rem; height: 2rem; }
+.vo-foto__moldura input[type="file"] { display: none; }
+
+/* Ajustes: zoom e remover */
+.vo-foto__ajustes { display: grid; gap: var(--esp-3); width: 100%; justify-items: stretch; }
+.vo-foto__intervalo { display: grid; gap: var(--esp-2); }
+.vo-foto__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3); }
+
+/* O ícone de "sem fotografia" só aparece na moldura vazia */
+.vo-foto__moldura .vo-icone { display: none; }
+.vo-foto__moldura--vazia .vo-icone { display: block; }

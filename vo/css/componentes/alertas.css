@@ -1,0 +1,48 @@
+/* ==========================================================================
+   ALERTAS
+   O que trata: mensagens de informação, sucesso, aviso e erro, sempre com ícone e texto.
+   Onde é usado: formulários (erros), estados por cima de listas, confirmações.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css.
+   Regras: erro em vermelho e aviso em âmbar; sucesso em lima, sem floodar o ecrã.
+   ========================================================================== */
+.vo-alerta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-cartao);
+}
+.vo-alerta__icone { color: var(--cor-secundario); margin-block-start: 0.2em; }
+.vo-alerta__conteudo { display: grid; gap: var(--esp-1); min-width: 0; }
+.vo-alerta__titulo {
+  font-size: var(--fs-texto);
+  font-weight: 600;
+  line-height: var(--lh-texto);
+}
+.vo-alerta__texto { color: var(--cor-texto-2); font-size: var(--fs-texto); line-height: var(--lh-texto); }
+
+/* SUCESSO */
+.vo-alerta--sucesso {
+  border-color: var(--cor-realce);
+  background: var(--cor-realce-suave);
+}
+.vo-alerta--sucesso .vo-alerta__icone { color: var(--cor-texto); }
+
+/* ERRO: vermelho */
+.vo-alerta--erro {
+  border-color: var(--cor-erro);
+  background: var(--cor-erro-suave);
+}
+.vo-alerta--erro .vo-alerta__icone,
+.vo-alerta--erro .vo-alerta__titulo { color: var(--cor-erro); }
+
+/* AVISO: âmbar */
+.vo-alerta--aviso {
+  border-color: var(--cor-aviso);
+  background: var(--cor-aviso-suave);
+}
+.vo-alerta--aviso .vo-alerta__icone,
+.vo-alerta--aviso .vo-alerta__titulo { color: var(--cor-aviso); }

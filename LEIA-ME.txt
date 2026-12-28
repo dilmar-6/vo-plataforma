@@ -1,0 +1,87 @@
+VO — PLATAFORMA DE LIGAÇÃO ENTRE EMPRESAS E PROFISSIONAIS (ANGOLA)
+======================================================================
+
+COMO ABRIR
+----------
+  Opção 1 (mais simples): abrir vo/index.html com um duplo clique.
+          O site funciona a partir do ficheiro, sem servidor e com a fonte da VO.
+  Opção 2 (para testar como num servidor):
+          cd vo
+          python3 -m http.server 8080
+          e abrir http://localhost:8080/ no navegador.
+
+  A entrada (vo/index.html) encaminha para o login ou para o Início da conta
+  com sessão iniciada. Cada ecrã tem o seu endereço em vo/paginas/<ecrã>/.
+
+  Os acessos das contas de demonstração são entregues no chat.
+  Não estão guardados no site e não devem ser escritos em nenhum ecrã.
+
+
+O QUE ESTÁ FEITO
+----------------
+  1. Base: cores, temas (claro e escuro), tipos, grelha, componentes e páginas de trabalho.
+  2. Login, contas de demonstração, separação de contas, registo com código e recuperação de acesso.
+  3. Os 13 passos do profissional e o seu ambiente (Início, Vagas, Candidaturas, Notificações, Perfil).
+  4. Os 7 passos do recrutador e o seu ambiente (Início, Vagas, Candidatos, Entrevistas, Perfil).
+  5. Definições (aparência, avisos, dados da conta, transferência do acesso, sugestões,
+     eliminar a conta), Denunciar e o aviso "Nunca pague para se candidatar" em cada vaga.
+  6. Painel do admin (Utilizadores, Empresas, Vagas, Denúncias, Estatísticas, Pedidos, Registo).
+  7. Revisão com cinco pessoas: fica nas mãos de quem dirige o projeto.
+
+  As regras do projeto são testadas automaticamente (scripts/testar-regras.js)
+  e os percursos são testados no navegador (scripts/fluxo-*.py, scripts/varrimento.py).
+
+
+COMO ESTÁ ORGANIZADO (TRÊS CAMADAS)
+-----------------------------------
+  Interface    vo/paginas/<ecrã>/index.html — um ecrã por pasta, gerado por scripts/gerar-paginas.js.
+               Nunca tem CSS nem JavaScript dentro do ficheiro.
+               Os estilos em vo/css/base, vo/css/componentes e vo/css/paginas.
+               A fonte Space Grotesk é local: assets/fontes/ e, em base64, css/base/fonte-embed.css.
+  Comportamento vo/js/componentes (componentes reutilizáveis) e vo/js/paginas (comportamento de cada ecrã).
+  Regras       vo/js/servicos/ — validação, sessão, permissões, vagas, candidaturas, entrevistas,
+               avisos, denúncias, admin, conta. Os ecrãs pedem tudo aos serviços.
+  Dados        vo/js/servicos/dados.js (leitura e escrita no armazenamento do navegador) sobre
+               vo/js/dados-temporarios/ (dados de teste).
+
+
+DADOS DE TESTE — FÁCEIS DE RETIRAR
+----------------------------------
+  Tudo o que é fictício está num único sítio: a pasta vo/js/dados-temporarios/
+  (contas, perfis, empresas, vagas, candidaturas, entrevistas, notificações, denúncias e pedidos,
+  catálogo de profissões e áreas, localidades e datas).
+  O início de sessão é simulado e sem segurança: vo/js/servicos/autenticacao-simulada.js
+  (o aviso ATENÇÃO no topo do ficheiro explica o que trocar antes de haver utilizadores
+  ou dados verdadeiros).
+  Os dados são criados no armazenamento do navegador na primeira abertura e voltam a ser
+  criados quando muda o número de versão em vo/js/servicos/dados.js.
+
+
+O QUE AINDA FALTA
+-----------------
+  - Os ficheiros das seis mascotes. Os nomes esperados estão em vo/js/componentes/mascote.js
+    (um único sítio) e a pasta é vo/assets/mascote/. Enquanto lá não estiverem, os mascotes
+    ficam escondidos e os estados dos ecrãs mostram um ícone de reserva.
+  - Autenticação real, envio real de códigos por SMS e e-mail, e a base de dados.
+
+
+PÁGINAS DE TRABALHO (NÃO SÃO ECRÃS DO PRODUTO)
+----------------------------------------------
+  vo/ferramentas/kit.html      — kit de base: cores, tipos, botões, formulários, estados.
+  vo/ferramentas/ambiente.html  — armação dos ambientes, com ?ambiente=recrutador para trocar.
+  Não há ligações do site para estas páginas.
+
+
+PARA QUEM MANTÉM O PROJETO
+--------------------------
+  Regenerar os ecrãs depois de mudar scripts/paginas/*.js:
+      node scripts/gerar-paginas.js
+  Se trocar o ficheiro da fonte em vo/assets/fontes/:
+      node scripts/gerar-fonte.js
+  Verificar o site aberto sem servidor (duplo clique):
+      python3 scripts/fluxo-ficheiro.py
+  Correr as regras (sem navegador):
+      node scripts/testar-regras.js
+  Correr os testes no navegador (precisa de Python 3 com Playwright e de um servidor em :8765):
+      python3 -m http.server 8765 --directory vo
+      python3 scripts/fluxo-profissional.py   (e os outros fluxo-*.py, varrimento.py)

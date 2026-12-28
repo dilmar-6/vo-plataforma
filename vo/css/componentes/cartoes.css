@@ -1,0 +1,97 @@
+/* ==========================================================================
+   CARTÕES
+   O que trata: painel base usado para vagas, perfis, candidaturas, números e formulários.
+   Onde é usado: todas as páginas internas e o login.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css; medidas em variaveis.css.
+   Regras: claro → branco com borda cinzenta fina; escuro → branco a 6% com borda a 12%.
+           Dentro: 16px no telemóvel, 24px no computador. Cantos de 20px.
+   ========================================================================== */
+.vo-cartao {
+  display: grid;
+  gap: var(--esp-4);
+  min-width: 0;
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+@media (min-width: 768px) {
+  .vo-cartao { padding: var(--esp-5); }
+}
+
+/* Cabeçalho do cartão: texto à esquerda, selo ou ação à direita */
+.vo-cartao__topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+.vo-cartao__cabecalho { display: grid; gap: var(--esp-1); min-width: 0; }
+.vo-cartao__corpo { display: grid; gap: var(--esp-3); min-width: 0; }
+.vo-cartao__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding-top: var(--esp-4);
+  border-top: var(--borda-fina) solid var(--cor-cartao-borda);
+}
+
+/* Cartão clicável: levanta um pouco ao passar o rato */
+.vo-cartao--interativo {
+  position: relative;
+  transition: border-color var(--duracao), box-shadow var(--duracao), transform var(--duracao);
+}
+@media (hover: hover) {
+  .vo-cartao--interativo:hover {
+    border-color: var(--cor-cartao-borda-forte);
+    box-shadow: 0 var(--esp-2) var(--esp-4) var(--cor-sombra);
+    transform: translateY(-2px);
+  }
+}
+/* A ligação do título cobre o cartão todo; os botões de dentro ficam por cima */
+.vo-ligacao-cartao::after { content: ""; position: absolute; inset: 0; }
+.vo-cartao--interativo :is(a, button, label, input):not(.vo-ligacao-cartao) { position: relative; z-index: 1; }
+.vo-ligacao-cartao:focus-visible::after { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+
+/* Descrição curta do cartão: duas linhas no máximo */
+.vo-cartao__descricao {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: var(--cor-texto-2);
+}
+
+/* Aviso em cada vaga */
+.vo-aviso-vaga {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--cor-texto-2);
+  font-size: var(--fs-legenda);
+  line-height: var(--lh-rotulo);
+}
+
+/* Cartão de número: valor grande por cima da legenda */
+.vo-estatistica { display: grid; gap: var(--esp-1); justify-items: start; }
+.vo-estatistica__valor { font-size: var(--fs-valor); font-weight: 700; line-height: var(--lh-titulo); }
+.vo-estatistica__rotulo { color: var(--cor-texto-2); }
+
+/* Cartão translúcido (painéis de destaque) */
+.vo-cartao--translucido {
+  background: var(--cor-translucido);
+  backdrop-filter: blur(12px);
+}
+
+/* Cabeçalho de perfil dentro de um cartão: avatar à esquerda, texto à direita */
+.vo-cartao-perfil {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+.vo-cartao-perfil > .vo-avatar { flex: none; }
+.vo-cartao-perfil > div { min-width: 0; display: grid; gap: var(--esp-1); }

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   ESTADOS DE ECRÃ
+   O que trata: carregamento, vazio, erro e sucesso, com esqueletos de página.
+   Onde é usado: todas as listas e ecrãs com dados (vagas, candidaturas, etc.).
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css.
+   Regra: nenhum ecrã fica em branco; o erro oferece sempre "Tentar de novo".
+   ========================================================================== */
+.vo-estado {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--esp-3);
+  padding: var(--esp-6) var(--esp-4);
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .vo-estado { padding: var(--esp-7) var(--esp-6); }
+}
+.vo-estado__icone {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--cor-relevo);
+  color: var(--cor-texto);
+}
+.vo-estado__icone .vo-icone { width: 1.5rem; height: 1.5rem; }
+.vo-estado__texto { color: var(--cor-texto-2); max-width: 32rem; }
+.vo-estado__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3); margin-block-start: var(--esp-2); }
+
+/* Variantes */
+.vo-estado--erro .vo-estado__icone { background: var(--cor-erro-suave); color: var(--cor-erro); }
+.vo-estado--sucesso .vo-estado__icone { background: var(--cor-realce); color: var(--cor-realce-texto); }
+.vo-estado--carregando .vo-estado__icone svg { animation: vo-girar 900ms linear infinite; }
+
+/* Com mascote: texto ao lado, curto e respeitoso */
+.vo-estado--mascote { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; align-items: center; gap: var(--esp-4); }
+/* As ações ficam alinhadas com o texto, que começa à esquerda */
+.vo-estado--mascote .vo-estado__acoes { justify-content: flex-start; }
+/* O ícone de reserva só aparece quando o mascote está escondido (imagem em falta) */
+.vo-estado__icone--reserva { display: none; }
+.vo-estado--mascote vo-mascote[hidden] + .vo-estado__icone--reserva { display: grid; }
+
+/* Esqueletos enquanto carrega */
+.vo-esqueleto {
+  display: block;
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-relevo-2);
+  animation: vo-pulsar 1200ms ease-in-out infinite alternate;
+}
+.vo-esqueleto--titulo { height: 1.5rem; width: 60%; }
+.vo-esqueleto--texto { height: 1rem; width: 100%; }
+.vo-esqueleto--curto { width: 45%; }
+.vo-esqueleto--cartao { height: 6rem; width: 100%; border-radius: var(--raio-campo); }
+.vo-esqueleto--avatar { width: 3rem; height: 3rem; border-radius: 50%; flex: none; }
+.vo-esqueleto-linha { display: flex; gap: var(--esp-3); width: 100%; }
+.vo-esqueleto-linha__texto { flex: 1; display: grid; gap: var(--esp-2); }
+.vo-esqueletos { display: grid; gap: var(--esp-3); width: 100%; margin-block-start: var(--esp-4); }
+@keyframes vo-pulsar { from { opacity: 1; } to { opacity: 0.45; } }
+
+/* Linha de "A carregar..." */
+.vo-carregando {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--cor-texto-2);
+}
+.vo-carregando svg { animation: vo-girar 900ms linear infinite; }
+
+/* Sucesso com título, texto e ações a seguir */
+.vo-estado--sucesso .vo-estado__acoes .vo-botao--principal { color: var(--cor-acao-texto); }

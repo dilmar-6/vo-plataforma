@@ -1,0 +1,62 @@
+/* ==========================================================================
+   RESET
+   O que trata: pontos de partida iguais em todos os navegadores e o respeito por
+                 "reduzir movimento".
+   Onde é usado: todas as páginas (primeiro ficheiro a carregar).
+   O que se pode mudar: pouco; cores e fonte vivem em variaveis.css e tipografia.css.
+   ========================================================================== */
+
+/* Caixa e margens */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+* { margin: 0; }
+
+/* Texto que acompanha o tamanho escolhido pelo utilizador */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; }
+
+/* Imagens e multimédia nunca ultrapassam o ecrã */
+img,
+svg,
+video,
+canvas { display: block; max-width: 100%; }
+img,
+video { height: auto; }
+
+/* Campos e botões herdam a fonte da plataforma (Space Grotesk em tudo) */
+input,
+button,
+textarea,
+select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+a { color: inherit; text-decoration: none; }
+ul,
+ol { list-style: none; padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+p { text-wrap: pretty; overflow-wrap: break-word; }
+
+/* Esconder de verdade (inclusive para leitores de ecrã) */
+[hidden] { display: none !important; }
+
+/* Contorno de foco: violeta no claro, lima no escuro (cor vem de variaveis.css) */
+:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* Quando a internet é fraca, as imagens ainda sem carregar ocupam o seu espaço */
+img { background: var(--cor-relevo); }
+
+/* Reduzir movimento: desliga transições e animações */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

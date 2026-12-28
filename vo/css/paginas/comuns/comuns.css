@@ -1,0 +1,58 @@
+/* ==========================================================================
+   PÁGINAS COMUNS: DEFINIÇÕES E DENUNCIAR
+   O que trata: os atalhos para as secções das Definições, as linhas de confirmação, o
+                 destaque do que se denuncia e a caixa de "Eliminar conta".
+   Onde é usado: paginas/definicoes e paginas/denunciar.
+   O que se pode mudar: as medidas; as cores vêm de variaveis.css e tema-escuro.css.
+   Regras: nunca leva mascote; um só botão principal por ecrã (o do formulário aberto).
+   ========================================================================== */
+
+/* ATALHOS para as secções das Definições */
+.vo-atalhos ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-atalhos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alt-toque);
+  padding-inline: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-cartao-borda-forte);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto);
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--duracao), color var(--duracao);
+}
+.vo-atalhos a:hover { border-color: var(--cor-acao); color: var(--cor-acao); }
+
+/* Secções das Definições: alvo de um atalho */
+.vo-seccao:target { scroll-margin-top: calc(var(--alt-cabecalho) + var(--esp-4)); }
+
+/* Pilha leve: linhas de confirmação sem cartão */
+.vo-pilha--leve { gap: var(--esp-3); }
+
+/* Explicação dentro de uma linha de confirmação */
+.vo-verificacao__ajuda { display: block; color: var(--cor-texto-2); font-size: var(--fs-rotulo); font-weight: 400; }
+
+/* Formulário aberto dentro de uma secção */
+[data-formulario] { margin-block-start: var(--esp-4); }
+
+/* Eliminar conta: o que acontece, em lista */
+/* Lista com marcadores: cada consequência é uma linha */
+.vo-consequencias { margin: 0; padding-inline-start: var(--esp-5); list-style: disc; }
+.vo-consequencias li { color: var(--cor-texto); }
+.vo-consequencias li::marker { color: var(--cor-acao); }
+.vo-consequencias li + li { margin-block-start: var(--esp-2); }
+
+/* Denunciar: o que se denuncia, em destaque */
+.vo-texto--destaque {
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+  font-weight: 600;
+}

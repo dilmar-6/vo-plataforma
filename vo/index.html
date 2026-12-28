@@ -1,0 +1,66 @@
+<!-- ==========================================================================
+     ENTRADA DO SITE
+     O que trata: a entrada do site: encaminha para a entrada (login) ou para o Início.
+     Onde é usado: raiz do site (index.html).
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/entrada.js;
+                 os estilos em css/paginas/publicas/entrada.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="" data-acesso="publico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="VO liga empresas a profissionais em Angola.">
+  <title>VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="css/base/fonte-embed.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/variaveis.css">
+  <link rel="stylesheet" href="css/base/tema-escuro.css">
+  <link rel="stylesheet" href="css/base/tipografia.css">
+  <link rel="stylesheet" href="css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="css/componentes/icone.css">
+  <link rel="stylesheet" href="css/componentes/logotipo.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="js/servicos/rotas.js"></script>
+  <script src="js/servicos/armazenamento.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="js/dados-temporarios/datas.js" defer></script>
+  <script src="js/dados-temporarios/localidades.js" defer></script>
+  <script src="js/dados-temporarios/catalogo.js" defer></script>
+  <script src="js/dados-temporarios/utilizadores.js" defer></script>
+  <script src="js/dados-temporarios/perfis.js" defer></script>
+  <script src="js/dados-temporarios/empresas.js" defer></script>
+  <script src="js/dados-temporarios/vagas.js" defer></script>
+  <script src="js/dados-temporarios/candidaturas.js" defer></script>
+  <script src="js/dados-temporarios/entrevistas.js" defer></script>
+  <script src="js/dados-temporarios/notificacoes.js" defer></script>
+  <script src="js/dados-temporarios/denuncias-pedidos.js" defer></script>
+  <script src="js/servicos/dados.js" defer></script>
+  <script src="js/servicos/validacao.js" defer></script>
+  <script src="js/servicos/autenticacao-simulada.js" defer></script>
+  <script src="js/servicos/sessao.js" defer></script>
+  <script src="js/componentes/logotipo.js" defer></script>
+  <script src="js/paginas/entrada.js" defer></script>
+</head>
+<body class="vo-app">
+  <main class="vo-entrada" id="conteudo" tabindex="-1">
+    <!-- Enquanto encaminha, mostra a marca -->
+    <vo-logotipo></vo-logotipo>
+    <p class="vo-legenda" role="status">A abrir a VO...</p>
+    <noscript><p class="vo-texto">A VO precisa de JavaScript para abrir. Ative-o e recarregue a página.</p></noscript>
+  </main>
+</body>
+</html>

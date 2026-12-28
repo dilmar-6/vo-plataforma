@@ -1,0 +1,23 @@
+/* ==========================================================================
+   LOGÓTIPO
+   O que trata: apresentação do logótipo da VO e a troca automática com o tema.
+   Onde é usado: componente <vo-logotipo tamanho="compacto"> em todas as páginas.
+   O que se pode mudar: a altura; os ficheiros estão em assets/logotipos/.
+   Regras: não recolorir, esticar, rodar nem acrescentar sombra; manter espaço livre.
+           Tema claro → logótipo "black" (logo_vo_black.svg); tema escuro → logótipo normal
+           (logo_vo.svg). A troca faz-se em js/componentes/logotipo.js.
+   ========================================================================== */
+vo-logotipo {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--esp-1);
+  text-decoration: none;
+}
+.vo-logotipo__imagem {
+  height: 1.75rem;
+  width: auto;
+  aspect-ratio: 30710 / 7454;
+  background: transparent;
+}
+vo-logotipo[data-tamanho="compacto"] .vo-logotipo__imagem { height: 1.25rem; }
+vo-logotipo[data-tamanho="grande"] .vo-logotipo__imagem { height: 2.5rem; }

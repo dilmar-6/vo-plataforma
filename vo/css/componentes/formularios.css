@@ -1,0 +1,324 @@
+/* ==========================================================================
+   FORMULÁRIOS
+   O que trata: campos, rótulos, ajuda, erros, palavras-passe, listas pendentes,
+                 escolha segmentada, caixas de verificação, ficheiros e códigos.
+   Onde é usado: todas as páginas com formulário (login, registo, passos, definições).
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css; medidas em variaveis.css.
+   Regras: rótulos sempre visíveis; 48px de altura; cantos de 12px; 16px entre campos.
+   ========================================================================== */
+
+/* CAMPO: rótulo, controlo, ajuda ou erro */
+.vo-campo { display: grid; gap: var(--esp-2); min-width: 0; }
+.vo-campo__rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--cor-texto);
+}
+.vo-campo__opcional { font-weight: 400; color: var(--cor-texto-2); }
+
+/* CONTROLO: campos de texto, correio, telefone, data, lista pendente e área de texto */
+.vo-controlo {
+  width: 100%;
+  min-height: var(--alt-campo);
+  padding: 0 var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-size: var(--fs-texto);
+  line-height: var(--lh-texto);
+  transition: border-color var(--duracao), background-color var(--duracao);
+}
+.vo-controlo::placeholder { color: var(--cor-texto-2); opacity: 1; }
+.vo-controlo:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+  border-color: var(--cor-foco);
+}
+.vo-controlo:disabled {
+  background: var(--cor-relevo);
+  color: var(--cor-desativado-texto);
+  cursor: not-allowed;
+}
+.vo-controlo[aria-invalid="true"] { border-color: var(--cor-erro); }
+textarea.vo-controlo {
+  min-height: calc(var(--alt-campo) * 2);
+  padding: var(--esp-3) var(--esp-4);
+  resize: vertical;
+}
+
+/* Ajuda por baixo do campo e erro junto ao campo, com ícone e texto */
+.vo-ajuda {
+  font-size: var(--fs-legenda);
+  line-height: var(--lh-rotulo);
+  color: var(--cor-texto-2);
+}
+.vo-erro-campo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  color: var(--cor-erro);
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+}
+.vo-erro-campo .vo-icone { margin-block-start: 0.15em; }
+
+/* LISTA PENDENTE: seta por cima do campo, à direita */
+.vo-select { position: relative; }
+.vo-select select.vo-controlo { appearance: none; padding-right: var(--esp-7); }
+.vo-select__seta {
+  position: absolute;
+  top: 50%;
+  right: var(--esp-4);
+  translate: 0 -50%;
+  pointer-events: none;
+  color: var(--cor-texto-2);
+}
+
+/* PALAVRA-PASSE: botão de mostrar/ocultar por dentro do campo */
+.vo-campo-senha { position: relative; }
+.vo-campo-senha .vo-controlo { padding-right: var(--esp-7); }
+.vo-campo-senha__botao {
+  position: absolute;
+  top: 50%;
+  right: var(--esp-1);
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto-2);
+}
+@media (hover: hover) {
+  .vo-campo-senha__botao:hover { background: var(--cor-relevo); color: var(--cor-texto); }
+}
+.vo-campo-senha__icone-ocultar { display: none; }
+.vo-campo-senha__botao[aria-pressed="true"] .vo-campo-senha__icone-mostrar { display: none; }
+.vo-campo-senha__botao[aria-pressed="true"] .vo-campo-senha__icone-ocultar { display: inline-flex; }
+
+/* ESCOLHA SEGMENTADA: "E-mail | Telefone" */
+.vo-segmentado {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-1);
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+.vo-segmentado__opcoes {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--esp-1);
+}
+.vo-segmentado__opcao { position: relative; display: grid; min-width: 0; cursor: pointer; }
+.vo-segmentado__opcao input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vo-segmentado__rotulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--alt-campo);
+  padding-inline: var(--esp-3);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto-2);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+  transition: background-color var(--duracao), color var(--duracao);
+}
+.vo-segmentado__opcao input:checked + .vo-segmentado__rotulo {
+  background: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+}
+.vo-segmentado__opcao input:focus-visible + .vo-segmentado__rotulo {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+
+/* CAIXAS DE VERIFICAÇÃO E RADIOS: alvo de 44px, marca de 24px */
+.vo-verificacoes { display: grid; gap: var(--esp-2); }
+.vo-verificacao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: var(--alvo-toque);
+  cursor: pointer;
+}
+.vo-verificacao input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vo-verificacao__marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-radius: var(--raio-etiqueta);
+  color: transparent;
+  transition: background-color var(--duracao), border-color var(--duracao), color var(--duracao);
+}
+.vo-verificacao--radio .vo-verificacao__marca { border-radius: 50%; }
+.vo-verificacao__marca .vo-icone { width: 1rem; height: 1rem; }
+.vo-verificacao input:checked + .vo-verificacao__marca {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+}
+.vo-verificacao input:focus-visible + .vo-verificacao__marca {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+.vo-verificacao__texto { flex: 1; min-width: 0; }
+
+/* Opções em cartão: uma resposta por cartão; o campo cobre o cartão inteiro,
+   a marca e os textos vêm logo a seguir e mudam com a escolha */
+.vo-escolhas { display: grid; gap: var(--esp-3); }
+@media (min-width: 768px) {
+  .vo-escolhas { grid-template-columns: 1fr 1fr; }
+}
+.vo-escolha {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-radius: var(--raio-campo);
+  background: var(--cor-cartao);
+  cursor: pointer;
+  transition: border-color var(--duracao), box-shadow var(--duracao);
+}
+.vo-escolha input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vo-escolha:focus-within { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.vo-escolha--marcada {
+  border-color: var(--cor-selecionado);
+  box-shadow: inset 0 0 0 1px var(--cor-selecionado);
+}
+/* A marca dentro do cartão acompanha a escolha */
+.vo-escolha input:checked + .vo-verificacao__marca {
+  background: var(--cor-selecionado);
+  border-color: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+}
+.vo-escolha__titulo { flex: 1 1 8rem; font-weight: 600; font-size: var(--fs-texto); line-height: var(--lh-texto); }
+.vo-escolha__texto { flex: 1 1 100%; color: var(--cor-texto-2); font-size: var(--fs-texto); line-height: var(--lh-texto); }
+
+/* FORMULÁRIO: 16px entre campos */
+.vo-formulario { display: grid; gap: var(--esp-4); min-width: 0; }
+.vo-campos { display: grid; gap: var(--esp-4); }
+@media (min-width: 768px) {
+  .vo-campos--par { grid-template-columns: 1fr 1fr; }
+}
+.vo-formulario__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-block-start: var(--esp-2);
+}
+@media (min-width: 768px) {
+  .vo-formulario__acoes--fim { justify-content: flex-end; }
+}
+
+/* FICHEIRO: botão por cima do campo escondido; nome do ficheiro escolhido */
+.vo-ficheiro { display: grid; gap: var(--esp-2); justify-items: start; }
+.vo-ficheiro__entrada {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.vo-ficheiro__botao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alt-campo);
+  padding: 0 var(--esp-5);
+  border: var(--borda-fina) solid var(--cor-secundario);
+  border-radius: var(--raio-campo);
+  color: var(--cor-secundario);
+  font-weight: 500;
+  cursor: pointer;
+}
+.vo-ficheiro__entrada:focus-visible + .vo-ficheiro__botao {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+}
+.vo-ficheiro__nome {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+  word-break: break-all;
+}
+
+/* CÓDIGO DE 6 DÍGITOS: números grandes, largura e espaçamento fixos */
+.vo-codigo {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  padding-left: calc(var(--esp-4) + 0.5em);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prefixo fixo do telefone angolano, colado ao campo */
+.vo-telefone { display: flex; }
+.vo-telefone__prefixo {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-campo-borda);
+  border-right: 0;
+  border-radius: var(--raio-campo) 0 0 var(--raio-campo);
+  background: var(--cor-relevo);
+  color: var(--cor-texto-2);
+  white-space: nowrap;
+}
+.vo-telefone .vo-controlo { border-radius: 0 var(--raio-campo) var(--raio-campo) 0; }
+.vo-telefone:has(.vo-controlo:focus-visible) .vo-telefone__prefixo {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+  border-color: var(--cor-foco);
+  border-right: 0;
+  border-radius: var(--raio-campo) 0 0 var(--raio-campo);
+}
+
+/* CARTÕES DE ESCOLHA lado a lado (modalidade, tema): no telemóvel empilhados */
+.vo-escolhas { display: grid; gap: var(--esp-3); }
+@media (min-width: 768px) {
+  .vo-escolhas--dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vo-escolhas--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+

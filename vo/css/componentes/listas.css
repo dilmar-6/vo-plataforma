@@ -1,0 +1,139 @@
+/* ==========================================================================
+   LISTAS E TABELAS
+   O que trata: listas de itens com avatar (candidaturas, notificações, candidatos),
+                 tabelas de dados (recrutador e admin) e as abas que as filtram.
+   Onde é usado: ambiente do profissional, do recrutador e admin.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css.
+   Regras: sem mascote em tabelas nem listas de candidatos.
+   ========================================================================== */
+
+/* LISTA de itens */
+.vo-lista { display: grid; gap: var(--esp-4); }
+@media (min-width: 768px) {
+  .vo-lista { gap: var(--esp-5); }
+}
+.vo-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  min-width: 0;
+  padding: var(--esp-4);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+@media (min-width: 768px) {
+  .vo-item { padding: var(--esp-4) var(--esp-5); }
+}
+.vo-item__corpo { flex: 1 1 12rem; min-width: 0; display: grid; gap: var(--esp-1); }
+.vo-item__titulo { font-size: var(--fs-cartao); font-weight: 600; line-height: var(--lh-titulo-2); color: var(--cor-texto); text-decoration: none; overflow-wrap: anywhere; }
+a.vo-item__titulo:hover { text-decoration: underline; }
+.vo-item__meta { color: var(--cor-texto-2); font-size: var(--fs-rotulo); line-height: var(--lh-rotulo); }
+.vo-item__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+
+/* Item ainda não lido (notificações, candidaturas novas) */
+.vo-item--novo { border-color: var(--cor-cartao-borda-forte); box-shadow: inset var(--esp-4) 0 0 -var(--esp-3) var(--cor-acao); }
+.vo-item--nao-lida { background: var(--cor-acao-suave); }
+
+/* TABELA: no telemóvel desliza ao lado; a primeira coluna fica presa */
+.vo-tabela {
+  overflow-x: auto;
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+.vo-tabela table { width: 100%; border-collapse: collapse; font-size: var(--fs-rotulo); line-height: var(--lh-rotulo); }
+.vo-tabela th,
+.vo-tabela td {
+  padding: var(--esp-3) var(--esp-4);
+  border-top: var(--borda-fina) solid var(--cor-cartao-borda);
+  text-align: left;
+  vertical-align: middle;
+}
+@media (min-width: 768px) {
+  .vo-tabela th,
+  .vo-tabela td { padding: var(--esp-4) var(--esp-5); }
+}
+.vo-tabela thead th {
+  border-top: 0;
+  color: var(--cor-texto-2);
+  font-size: var(--fs-legenda);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.vo-tabela tbody tr:hover { background: var(--cor-relevo); }
+@media (max-width: 767px) {
+  .vo-tabela th,
+  .vo-tabela td { white-space: nowrap; }
+  .vo-tabela th:first-child,
+  .vo-tabela td:first-child { position: sticky; left: 0; background: var(--cor-cartao); }
+  .vo-tabela tbody tr:hover td:first-child { background: var(--cor-relevo); }
+}
+.vo-tabela caption { text-align: start; padding: var(--esp-3) var(--esp-4); color: var(--cor-texto-2); font-size: var(--fs-legenda); }
+
+/* ABAS: filtros e secções, como ligações; rolam ao lado no telemóvel */
+.vo-abas {
+  display: flex;
+  gap: var(--esp-1);
+  overflow-x: auto;
+  border-bottom: var(--borda-fina) solid var(--cor-cartao-borda);
+  scrollbar-width: thin;
+}
+.vo-abas a,
+.vo-abas button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alt-campo);
+  margin-bottom: -1px;
+  padding-inline: var(--esp-4);
+  border-bottom: 2px solid transparent;
+  color: var(--cor-texto-2);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--duracao), border-color var(--duracao);
+}
+.vo-abas a:hover,
+.vo-abas button:hover { color: var(--cor-texto); }
+.vo-abas [aria-current="true"],
+.vo-abas [aria-selected="true"] { color: var(--cor-texto); border-bottom-color: var(--cor-acao); }
+
+/* Barra de pesquisa: campo com ícone, usada em vagas, candidatos e listas */
+.vo-pesquisa { position: relative; }
+.vo-pesquisa .vo-icone {
+  position: absolute;
+  top: 50%;
+  left: var(--esp-4);
+  translate: 0 -50%;
+  color: var(--cor-texto-2);
+  pointer-events: none;
+}
+.vo-pesquisa .vo-controlo { padding-left: var(--esp-8); }
+
+/* AVISO (notificação): a ligação ocupa o item todo; o que está por ler fica realçado */
+a.vo-item { text-decoration: none; color: inherit; }
+a.vo-item:hover .vo-item__titulo { text-decoration: underline; }
+.vo-item__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-acao-suave);
+  color: var(--cor-acao);
+}
+.vo-item--nao-lida .vo-item__titulo { font-weight: 700; }
+
+/* FILTROS: pesquisa e escolhas, em cima de uma lista */
+.vo-filtros {
+  display: grid;
+  gap: var(--esp-3);
+  align-items: start;
+  margin-block-end: var(--esp-4);
+}
+@media (min-width: 768px) {
+  .vo-filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) minmax(0, 13rem); }
+}
+

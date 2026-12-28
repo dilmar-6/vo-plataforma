@@ -1,0 +1,41 @@
+/* ==========================================================================
+   MASCOTE
+   O que trata: tamanhos e apresentação dos mascotes (um por ecrã, imagem decorativa).
+   Onde é usado: componente <vo-mascote tipo="..." tamanho="...">.
+   O que se pode mudar: os tamanhos; os caminhos das imagens estão em
+           js/componentes/mascote.js, num único sítio.
+   Regras: não recolorir, distorcer, cortar, espelhar nem redesenhar.
+           Tamanhos: 64px em dicas, 120px em avisos e ecrãs vazios,
+           280px no login e boas-vindas no computador (160px no telemóvel).
+   ========================================================================== */
+vo-mascote {
+  display: block;
+  flex: none;
+  width: 7.5rem;            /* 120px */
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+vo-mascote img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* nunca cortar nem encher à força */
+  background: transparent;
+}
+
+/* Dica: 64px ao lado de um campo */
+vo-mascote[data-tamanho="dica"] { width: 4rem; }
+
+/* Boas-vindas e login: 160px no telemóvel, 280px a partir de 768px */
+vo-mascote[data-tamanho="boas-vindas"] { width: 10rem; }
+@media (min-width: 768px) {
+  vo-mascote[data-tamanho="boas-vindas"] { width: 17.5rem; }
+}
+
+/* Movimento discreto de entrada (até 250 ms), desligado com "reduzir movimento" */
+@media (prefers-reduced-motion: no-preference) {
+  vo-mascote img { animation: vo-surge 250ms ease-out; }
+}
+@keyframes vo-surge {
+  from { opacity: 0; transform: translateY(var(--esp-2)); }
+  to { opacity: 1; transform: none; }
+}

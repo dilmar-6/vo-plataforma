@@ -1,0 +1,172 @@
+/* ==========================================================================
+   PÁGINAS DO AMBIENTE DO PROFISSIONAL
+   O que trata: o que é próprio dos ecrãs do profissional — as boas-vindas e o cartão
+                 do perfil no Início, a pesquisa de vagas, o topo e a edição do Perfil.
+   Onde é usado: Início, Vagas, candidatura, candidaturas, notificações, Perfil,
+                 perfil público e empresa (paginas/profissional/...). As fichas, o
+                 histórico e a entrevista estão em css/componentes/ficha.css.
+   O que se pode mudar: as medidas; as cores vêm todas de variaveis.css e tema-escuro.css.
+   Regras: um só botão principal por ecrã; "Nunca pague para se candidatar" em cada vaga;
+           mascote só nas boas-vindas, nos ecrãs vazios e nas confirmações.
+   ========================================================================== */
+
+/* BOAS-VINDAS (primeiro Início): mascote ao lado do texto */
+.vo-boas-vindas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--esp-4);
+  padding-block: var(--esp-2) 0;
+  text-align: center;
+}
+.vo-boas-vindas > div { display: grid; gap: var(--esp-2); max-width: 36rem; }
+.vo-boas-vindas > div > :last-child { margin-block-end: 0; }
+@media (min-width: 768px) {
+  .vo-boas-vindas {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: var(--esp-6);
+    text-align: start;
+  }
+}
+
+/* CARTÃO DO PERFIL no Início: barra "Perfil X% completo" e o próximo passo */
+.vo-cartao-perfil-inicio {
+  display: grid;
+  gap: var(--esp-4);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .vo-cartao-perfil-inicio {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'barra acao' 'dicas dicas';
+  }
+}
+.vo-cartao-perfil-inicio > [data-zona="perfil-barra"] { display: grid; gap: var(--esp-3); min-width: 0; }
+@media (min-width: 768px) {
+  .vo-cartao-perfil-inicio > [data-zona="perfil-barra"] { grid-area: barra; }
+  .vo-cartao-perfil-inicio > [data-zona="perfil-acao"] { grid-area: acao; }
+  .vo-cartao-perfil-inicio > [data-zona="perfil-dicas"] { grid-area: dicas; }
+}
+
+/* Dicas para melhorar o perfil: lista simples, sem notas nem posições */
+.vo-dicas {
+  display: grid;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-dicas li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2) var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+.vo-dicas .vo-icone { color: var(--cor-acao); flex: none; }
+
+/* Nota de "porque mostramos outras vagas": discreta, antes da lista */
+.vo-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  margin-block-end: var(--esp-4);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-realce-suave);
+}
+.vo-nota .vo-icone { color: var(--cor-texto); flex: none; margin-block-start: 0.15em; }
+
+/* PESQUISA DE VAGAS: campo, filtro e botão */
+.vo-pesquisa-vagas {
+  display: grid;
+  gap: var(--esp-3);
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .vo-pesquisa-vagas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) auto;
+  }
+  .vo-pesquisa-vagas > .vo-botao { margin-block-start: 1.5rem; }
+}
+
+/* Abas: ficam coladas à lista */
+[data-abas] + [data-zona] { margin-block-start: var(--esp-4); }
+
+/* Topo do Perfil: fotografia e nome, barra e ação, tudo empilhado */
+.vo-perfil-topo-cartao { display: grid; gap: var(--esp-5); }
+.vo-perfil-topo-cartao [data-zona="perfil-barra"] { display: grid; gap: var(--esp-3); min-width: 0; }
+.vo-perfil-topo-cartao [data-zona="perfil-acao"] .vo-botao { width: 100%; }
+@media (min-width: 768px) {
+  .vo-perfil-topo-cartao {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'quem barra acao';
+    align-items: center;
+  }
+  .vo-perfil-topo-cartao > .vo-perfil-topo { grid-area: quem; flex: 1 1 auto; }
+  .vo-perfil-topo-cartao > [data-zona="perfil-barra"] { grid-area: barra; }
+  .vo-perfil-topo-cartao > [data-zona="perfil-acao"] { grid-area: acao; }
+  .vo-perfil-topo-cartao [data-zona="perfil-acao"] .vo-botao { width: auto; }
+}
+
+/* PERFIL (o seu e o público): topo com fotografia, nome e o que faz */
+.vo-perfil-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+}
+.vo-perfil-topo > .vo-avatar { flex: none; width: 6rem; height: 6rem; font-size: var(--fs-pagina); }
+.vo-perfil-topo > div { display: grid; gap: var(--esp-1); flex: 1 1 14rem; min-width: 0; }
+.vo-perfil-topo > div > :last-child { margin-block-end: 0; }
+
+/* Secções do perfil: o que se vê, e o formulário que se abre em "Editar" */
+.vo-perfil-seccao > [data-vista] { display: grid; gap: var(--esp-3); }
+.vo-perfil-seccao > form { margin-block-start: var(--esp-4); }
+.vo-perfil-seccao .vo-lista-registos {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-lista-registos li {
+  display: grid;
+  gap: var(--esp-1);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+.vo-lista-registos li > :last-child { margin-block-end: 0; }
+.vo-lista-registos .vo-fileira { justify-content: space-between; }
+.vo-registo__meta { color: var(--cor-texto-2); font-size: var(--fs-rotulo); line-height: var(--lh-rotulo); }
+
+/* Ficheiro enviado (CV): nome e ação de ver ou descarregar */
+.vo-ficheiro-enviado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+
+/* No telemóvel, o bloco de boas-vindas não empurra o resto para baixo */
+@media (max-width: 767px) {
+  .vo-estado--mascote.vo-estado { padding: var(--esp-4); }
+}
+
+/* Secções leves do Perfil: título e "Editar" na mesma linha, cartão mais apertado */
+.vo-seccao--leve .vo-seccao__cabecalho { margin-block-end: var(--esp-3); }
+.vo-seccao--leve .vo-cartao { padding: var(--esp-2) var(--esp-4); }
+.vo-seccao--leve .vo-dados > div { padding-block: var(--esp-2); }
+@media (min-width: 768px) {
+  .vo-seccao--leve .vo-cartao { padding: var(--esp-3) var(--esp-5); }
+}
+

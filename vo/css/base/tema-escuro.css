@@ -1,0 +1,45 @@
+/* ==========================================================================
+   TEMA ESCURO (preto)
+   O que trata: substituição das cores semânticas quando o tema é escuro.
+   Onde é usado: todas as páginas; ativado por tema.js através de data-tema="escuro".
+   O que se pode mudar: os valores por baixo de [data-tema="escuro"].
+   Regras guardadas aqui: botão principal lima com texto preto, ligações brancas,
+   contorno de foco lima, barra de progresso lima, nunca texto violeta sobre preto.
+   O item ativo do menu e a etiqueta selecionada NÃO mudam (violeta com texto branco).
+   ========================================================================== */
+[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --cor-fundo: var(--cor-preto);
+  --cor-translucido: rgba(13, 13, 13, 0.78);
+  --cor-cartao: rgba(255, 255, 255, 0.06);         /* branco a 6% */
+  --cor-cartao-borda: rgba(255, 255, 255, 0.12);   /* borda a 12% */
+  --cor-cartao-borda-forte: rgba(255, 255, 255, 0.24);
+  --cor-campo-borda: rgba(255, 255, 255, 0.30);
+  --cor-relevo: rgba(255, 255, 255, 0.08);
+  --cor-relevo-2: rgba(255, 255, 255, 0.14);
+  --cor-sombra: rgba(0, 0, 0, 0.50);
+  --cor-texto: var(--cor-branco);
+  --cor-texto-2: rgba(255, 255, 255, 0.70);        /* texto secundário: branco a 70% */
+  --cor-acao: var(--cor-lima);                     /* botão principal no escuro */
+  --cor-acao-texto: var(--cor-preto);
+  --cor-acao-brilho: rgba(215, 242, 4, 0.22);
+  --cor-acao-suave: rgba(215, 242, 4, 0.08);
+  --cor-progresso: var(--cor-lima);                /* barra de progresso no escuro */
+  --cor-secundario: var(--cor-branco);             /* botão secundário: borda branca, texto branco */
+  --cor-ligacao: var(--cor-branco);
+  --cor-foco: var(--cor-lima);                     /* contorno de foco no escuro */
+  --cor-desativado: rgba(255, 255, 255, 0.14);
+  --cor-desativado-texto: rgba(255, 255, 255, 0.40);
+  --cor-realce-suave: rgba(215, 242, 4, 0.10);
+
+  /* Tons de erro e aviso mais claros para ler sobre preto (a aprovar) */
+  --cor-erro: #FF7A7A;
+  --cor-erro-suave: rgba(255, 122, 122, 0.14);
+  --cor-aviso: #FFC53D;
+  --cor-aviso-suave: rgba(255, 197, 61, 0.16);
+
+  --gradiente-entrada:
+    radial-gradient(60% 50% at 12% 8%, rgba(97, 61, 193, 0.42) 0%, rgba(97, 61, 193, 0) 100%),
+    radial-gradient(45% 40% at 92% 92%, rgba(215, 242, 4, 0.16) 0%, rgba(215, 242, 4, 0) 100%);
+}

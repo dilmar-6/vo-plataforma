@@ -1,0 +1,137 @@
+<!-- ==========================================================================
+     DENUNCIAR (denunciar)
+     O que trata: denunciar um perfil, uma empresa ou uma vaga, com motivo e descrição; a equipa da VO trata.
+     Onde é usado: ecrã denunciar.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/comuns/denunciar.js;
+                 os estilos em css/paginas/comuns/comuns.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../" data-acesso="interno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Denunciar na VO.">
+  <title>Denunciar · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../css/paginas/comuns/comuns.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+  <script src="../../js/dados-temporarios/datas.js"></script>
+  <script src="../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../js/servicos/dados.js"></script>
+  <script src="../../js/servicos/validacao.js"></script>
+  <script src="../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../js/servicos/sessao.js"></script>
+  <script src="../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/servicos/denuncias.js" defer></script>
+  <script src="../../js/servicos/admin.js" defer></script>
+  <script src="../../js/servicos/conta.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/contacto.js" defer></script>
+  <script src="../../js/componentes/cartoes.js" defer></script>
+  <script src="../../js/componentes/ficha.js" defer></script>
+  <script src="../../js/componentes/ecra.js" defer></script>
+  <script src="../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/componentes/menu.js" defer></script>
+  <script src="../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/paginas/comuns/denunciar.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Denunciar"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto" data-pagina-cabecalho="denuncia"></div>
+  </header>
+
+  <div data-alerta hidden></div>
+
+  <form class="vo-formulario vo-estreito" id="denuncia-form" novalidate>
+    <p class="vo-texto vo-texto--destaque" data-alvo></p>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="motivo">Motivo da denúncia</label>
+      <select class="vo-controlo" id="motivo" name="motivo" required><option value="">Escolha o motivo</option></select><span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="descricao">Diga o que se passou <span class="vo-campo__opcional">(opcional)</span></label>
+      <textarea class="vo-controlo" id="descricao" name="descricao" rows="4" maxlength="500" aria-describedby="descricao-ajuda"></textarea>
+      <p class="vo-ajuda" id="descricao-ajuda">Até 500 caracteres. A denúncia fica registada e é tratada pela equipa da VO.</p>
+    </div>
+    <div class="vo-formulario__acoes">
+      <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A enviar..."><span class="vo-icone" data-icone="denunciar" aria-hidden="true"></span>Enviar denúncia</button>
+      <a class="vo-botao vo-botao--secundario" data-voltar><span class="vo-icone" data-icone="voltar" aria-hidden="true"></span>Voltar</a>
+    </div>
+  </form>
+
+  <div data-zona="sucesso" hidden></div>
+
+    </main>
+
+    <vo-menu></vo-menu>
+  </div>
+
+</body>
+</html>

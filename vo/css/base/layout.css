@@ -1,0 +1,173 @@
+/* ==========================================================================
+   LAYOUT
+   O que trata: grelha (4, 8 e 12 colunas), largura máxima, margens laterais,
+                 espaçamento entre blocos e a armação dos ambientes.
+   Onde é usado: todas as páginas.
+   O que se pode mudar: as medidas vivem em variaveis.css (largura-conteudo, etc.).
+   Grelha: 4 colunas no telemóvel, 8 no tablet (768px) e 12 no computador (1024px).
+   ========================================================================== */
+
+/* Margem lateral da página: 16px no telemóvel, 32px no computador; máximo 1200px */
+.vo-container {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding-inline: var(--esp-4);
+}
+
+@media (min-width: 1024px) {
+  .vo-container { padding-inline: var(--esp-6); }
+}
+
+/* Formulários e passos: 480px de largura */
+.vo-estreito {
+  width: 100%;
+  max-width: var(--largura-form);
+  margin-inline: auto;
+}
+
+/* Grelha de colunas */
+.vo-grelha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--esp-4);
+}
+.vo-grelha > * { min-width: 0; }
+
+/* Entre cartões: 16px no telemóvel, 24px no computador */
+@media (min-width: 768px) {
+  .vo-grelha {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--esp-5);
+  }
+}
+@media (min-width: 1024px) {
+  .vo-grelha { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* Frações da grelha: em baixo ocupam a largura toda; em cima dividem */
+.vo-grelha__metade,
+.vo-grelha__terco,
+.vo-grelha__dois-tercos,
+.vo-grelha__quarto { grid-column: span 4; }
+@media (min-width: 768px) {
+  .vo-grelha__metade { grid-column: span 4; }
+  .vo-grelha__quarto { grid-column: span 4; }
+  .vo-grelha__terco { grid-column: span 8; }
+  .vo-grelha__dois-tercos { grid-column: span 8; }
+}
+@media (min-width: 1024px) {
+  .vo-grelha__metade { grid-column: span 6; }
+  .vo-grelha__quarto { grid-column: span 3; }
+  .vo-grelha__terco { grid-column: span 4; }
+  .vo-grelha__dois-tercos { grid-column: span 8; }
+}
+
+/* Fileira: elementos lado a lado que passam para a linha seguinte */
+.vo-fileira {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+.vo-fileira--entre { justify-content: space-between; }
+.vo-fileira--apertada { gap: var(--esp-2); }
+.vo-fileira--inicio { align-items: flex-start; }
+.vo-fileira > * { min-width: 0; }
+
+/* Pilha: blocos uns por cima dos outros */
+.vo-pilha { display: grid; gap: var(--esp-4); }
+@media (min-width: 768px) {
+  .vo-pilha { gap: var(--esp-5); }
+}
+
+/* Entre secções: 32px no telemóvel, 48px no computador */
+.vo-seccao { margin-block-start: var(--esp-6); }
+.vo-seccao__cabecalho {
+  display: grid;
+  gap: var(--esp-2);
+  margin-block-end: var(--esp-4);
+}
+@media (min-width: 768px) {
+  .vo-seccao { margin-block-start: var(--esp-7); }
+  .vo-seccao__cabecalho { margin-block-end: var(--esp-5); }
+}
+
+/* Cabeçalho de página: título, texto e ações */
+.vo-cabecalho-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-block-end: var(--esp-5);
+}
+.vo-cabecalho-pagina__texto {
+  flex: 1 1 16rem;
+  display: grid;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+.vo-cabecalho-pagina__texto > :last-child { margin-block-end: 0; }
+
+/* Linha fina entre grupos */
+.vo-separador {
+  height: var(--borda-fina);
+  border: 0;
+  background: var(--cor-cartao-borda);
+}
+
+/* Ocupa o espaço que sobra */
+.vo-flex-1 { flex: 1 1 0; min-width: 0; }
+
+/* Atalho para saltar o menu: só aparece quando recebe o foco */
+.vo-saltar {
+  position: fixed;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 100;
+  padding: var(--esp-2) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-acao);
+  color: var(--cor-acao-texto);
+  font-weight: 500;
+  transform: translateY(-200%);
+}
+.vo-saltar:focus-visible { transform: none; }
+
+/* ARMAÇÃO DOS AMBIENTES
+   O cabeçalho (vo-cabecalho é "display: contents", logo a barra é o elemento da grelha)
+   ocupa as duas linhas e fica preso ao topo; o conteúdo começa por baixo dele. */
+.vo-estrutura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+}
+.vo-estrutura vo-cabecalho > .vo-cabecalho__barra {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  z-index: 30;
+}
+.vo-estrutura > .vo-conteudo { grid-column: 1; grid-row: 1 / span 2; }
+
+/* No telemóvel e no tablet o menu é fixo em baixo; o conteúdo deixa-lhe o sítio */
+.vo-conteudo {
+  width: 100%;
+  max-width: var(--largura-conteudo);
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-4);
+  padding-top: calc(var(--alt-cabecalho) + var(--esp-5));
+  padding-bottom: calc(var(--alt-menu-inferior) + var(--esp-6));
+}
+@media (min-width: 1024px) {
+  .vo-conteudo { padding: var(--esp-6); padding-top: calc(var(--alt-cabecalho) + var(--esp-6)); }
+}
+
+/* COMPUTADOR: menu lateral de 248px à esquerda, cabeçalho e conteúdo à direita */
+@media (min-width: 1024px) {
+  .vo-estrutura { grid-template-columns: var(--largura-menu) minmax(0, 1fr); }
+  .vo-estrutura > vo-menu { grid-column: 1; grid-row: 1 / span 2; }
+  .vo-estrutura vo-cabecalho > .vo-cabecalho__barra { grid-column: 2; }
+  .vo-estrutura > .vo-conteudo { grid-column: 2; }
+}

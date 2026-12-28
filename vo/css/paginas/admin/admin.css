@@ -1,0 +1,51 @@
+/* ==========================================================================
+   PAINEL DO ADMIN
+   O que trata: as abas do painel, as abas dentro de cada secção e a grelha de estatísticas.
+   Onde é usado: paginas/admin/index.html.
+   O que se pode mudar: as medidas; as cores vêm todas de variaveis.css e tema-escuro.css.
+   Regras: sem mascote; tabelas sem listas de candidatos; bloquear ou remover pede motivo.
+   ========================================================================== */
+
+/* Abas de dentro duma secção: botões mais baixos, colados à zona */
+.vo-abas--dentro button { min-height: var(--alt-toque); padding-inline: var(--esp-3); }
+.vo-abas--dentro { margin-block-end: var(--esp-4); }
+
+/* Secção do painel */
+.vo-painel-seccao { margin-block-end: var(--esp-7); }
+.vo-painel-seccao .vo-filtros { margin-block-end: var(--esp-4); }
+.vo-painel-seccao .vo-filtros .vo-pesquisa { grid-column: 1; }
+
+/* Tabela do painel: a última coluna (ações) não encolhe */
+.vo-tabela td:last-child { white-space: nowrap; }
+.vo-tabela td:first-child { font-weight: 500; }
+
+/* Grelha de estatísticas */
+.vo-grelha-estatisticas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+@media (min-width: 768px) {
+  .vo-grelha-estatisticas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-4); }
+}
+
+/* Cartão de empresa em verificação */
+.vo-painel-cartao { display: grid; gap: var(--esp-3); }
+.vo-painel-cartao .vo-ficha__acoes { margin-block-start: var(--esp-1); }
+
+/* Etiqueta de contagem (ex.: denúncias) */
+.vo-contagem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding-inline: var(--esp-2);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-aviso-suave);
+  color: var(--cor-aviso);
+  font-size: var(--fs-legenda);
+  font-weight: 600;
+}
+
+/* Situação de uma conta: cabe o motivo, sem espremer a coluna */
+.vo-tabela td:nth-child(4) { min-width: 12rem; }
+

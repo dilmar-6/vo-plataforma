@@ -1,0 +1,187 @@
+<!-- ==========================================================================
+     ADMIN (admin)
+     O que trata: o painel do admin: utilizadores, verificação de empresas, moderação de vagas, denúncias, estatísticas, pedidos e registo.
+     Onde é usado: ecrã admin.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/admin/painel.js;
+                 os estilos em css/paginas/admin/admin.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../" data-acesso="admin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Painel de administração da VO.">
+  <title>Admin · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/componentes/dialogo.css">
+  <link rel="stylesheet" href="../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../css/paginas/admin/admin.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+  <script src="../../js/dados-temporarios/datas.js"></script>
+  <script src="../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../js/servicos/dados.js"></script>
+  <script src="../../js/servicos/validacao.js"></script>
+  <script src="../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../js/servicos/sessao.js"></script>
+  <script src="../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/servicos/denuncias.js" defer></script>
+  <script src="../../js/servicos/admin.js" defer></script>
+  <script src="../../js/servicos/conta.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/contacto.js" defer></script>
+  <script src="../../js/componentes/cartoes.js" defer></script>
+  <script src="../../js/componentes/ficha.js" defer></script>
+  <script src="../../js/componentes/ecra.js" defer></script>
+  <script src="../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/componentes/dialogo.js" defer></script>
+  <script src="../../js/componentes/menu.js" defer></script>
+  <script src="../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/paginas/admin/painel.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Admin"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto">
+      <h1 class="vo-titulo-pagina">Painel do admin</h1>
+      <p class="vo-texto vo-texto--secundario">Bloquear, remover, verificar ou retirar: pede sempre motivo e fica registado.</p>
+    </div>
+  </header>
+
+  <div data-alerta hidden></div>
+
+  <!-- Abas do painel -->
+  <nav class="vo-abas" aria-label="Secções do painel" data-abas>
+    <a href="index.html?secao=utilizadores" data-aba="utilizadores">Utilizadores</a>
+    <a href="index.html?secao=empresas" data-aba="empresas">Empresas</a>
+    <a href="index.html?secao=vagas" data-aba="vagas">Vagas</a>
+    <a href="index.html?secao=denuncias" data-aba="denuncias">Denúncias</a>
+    <a href="index.html?secao=estatisticas" data-aba="estatisticas">Estatísticas</a>
+    <a href="index.html?secao=pedidos" data-aba="pedidos">Pedidos</a>
+    <a href="index.html?secao=registo" data-aba="registo">Registo</a>
+  </nav>
+
+  <section class="vo-painel-seccao" data-secao="utilizadores" aria-labelledby="seccao-utilizadores-titulo" hidden>
+  <h2 class="vo-visualmente-oculto" id="seccao-utilizadores-titulo">Utilizadores</h2>
+  <form class="vo-filtros" data-filtro="u" novalidate>
+    <div class="vo-pesquisa vo-campo"><label class="vo-rotulo vo-visualmente-oculto" for="u-termo">Procurar utilizador</label><span class="vo-icone" data-icone="pesquisa" aria-hidden="true"></span><input class="vo-controlo" type="search" id="u-termo" name="termo" autocomplete="off"></div>
+    <div class="vo-campo vo-select"><label class="vo-campo__rotulo vo-rotulo" for="u-tipo">Tipo</label><select class="vo-controlo" id="u-tipo" name="tipo"><option value="">Todos</option><option value="profissional">Profissionais</option><option value="recrutador">Recrutadores</option><option value="admin">Admins</option></select><span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span></div>
+    <div class="vo-campo vo-select"><label class="vo-campo__rotulo vo-rotulo" for="u-estado">Situação</label><select class="vo-controlo" id="u-estado" name="estado"><option value="">Todas</option><option value="ativa">Ativas</option><option value="por_confirmar">Por confirmar</option><option value="suspensa">Suspensas</option></select><span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span></div>
+  </form>
+
+  <div data-zona="utilizadores"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="empresas" aria-labelledby="seccao-empresas-titulo" hidden>
+  <nav class="vo-abas vo-abas--dentro" aria-label="Estado da verificação" data-sub-abas="empresas">
+    <button type="button" class="vo-botao" data-sub="">Todas</button>
+    <button type="button" class="vo-botao" data-sub="em_verificacao">Por verificar</button>
+    <button type="button" class="vo-botao" data-sub="verificada">Verificadas</button>
+    <button type="button" class="vo-botao" data-sub="recusada">Recusadas</button>
+  </nav>
+  <div data-zona="empresas"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="vagas" aria-labelledby="seccao-vagas-titulo" hidden>
+  <nav class="vo-abas vo-abas--dentro" aria-label="Estado das vagas" data-sub-abas="vagas">
+    <button type="button" class="vo-botao" data-sub="">Todas</button>
+    <button type="button" class="vo-botao" data-sub="aberta">Publicadas</button>
+    <button type="button" class="vo-botao" data-sub="rascunho">Preparadas</button>
+    <button type="button" class="vo-botao" data-sub="cancelada">Canceladas ou retiradas</button>
+    <button type="button" class="vo-botao" data-sub="fechada">Fechadas</button>
+  </nav>
+  <div data-zona="vagas"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="denuncias" aria-labelledby="seccao-denuncias-titulo" hidden>
+  <nav class="vo-abas vo-abas--dentro" aria-label="Estado das denúncias" data-sub-abas="denuncias">
+    <button type="button" class="vo-botao" data-sub="pendente">Por tratar</button>
+    <button type="button" class="vo-botao" data-sub="atendida">Atendidas</button>
+    <button type="button" class="vo-botao" data-sub="arquivada">Arquivadas</button>
+    <button type="button" class="vo-botao" data-sub="">Todas</button>
+  </nav>
+  <div data-zona="denuncias"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="estatisticas" aria-labelledby="seccao-estatisticas-titulo" hidden>
+    <div data-zona="estatisticas"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="pedidos" aria-labelledby="seccao-pedidos-titulo" hidden>
+  <nav class="vo-abas vo-abas--dentro" aria-label="Estado dos pedidos" data-sub-abas="pedidos">
+    <button type="button" class="vo-botao" data-sub="pendente">Por tratar</button>
+    <button type="button" class="vo-botao" data-sub="resolvido">Tratados</button>
+    <button type="button" class="vo-botao" data-sub="">Todos</button>
+  </nav>
+  <div data-zona="pedidos"></div></section>
+
+  <section class="vo-painel-seccao" data-secao="registo" aria-labelledby="seccao-registo-titulo" hidden>
+    <div data-zona="registo"></div></section>
+
+
+    </main>
+
+    <vo-menu tipo="admin"></vo-menu>
+  </div>
+
+</body>
+</html>

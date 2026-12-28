@@ -1,0 +1,123 @@
+/* ==========================================================================
+   BOTÕES
+   O que trata: botões, ligações de texto e botões só de ícone.
+   Onde é usado: todas as páginas.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css; nada é escrito à mão.
+   Regras: um só botão principal por ecrã; 48px de altura; cantos de 12px.
+   ========================================================================== */
+.vo-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: var(--alt-campo);
+  padding: 0 var(--esp-5);
+  border: var(--borda-fina) solid transparent;
+  border-radius: var(--raio-campo);
+  font-weight: 500;
+  font-size: var(--fs-texto);
+  line-height: var(--lh-rotulo);
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duracao),
+    color var(--duracao),
+    border-color var(--duracao),
+    box-shadow var(--duracao),
+    transform var(--duracao);
+}
+.vo-botao .vo-icone { color: inherit; }
+
+/* PRINCIPAL: violeta com texto branco no claro; lima com texto preto no escuro */
+.vo-botao--principal {
+  background: var(--cor-acao);
+  color: var(--cor-acao-texto);
+  box-shadow: 0 0 var(--esp-4) var(--cor-acao-brilho); /* brilho suave */
+}
+/* SECUNDÁRIO: borda e texto violeta no claro; branco no escuro */
+.vo-botao--secundario {
+  border-color: var(--cor-secundario);
+  color: var(--cor-secundario);
+  background: transparent;
+}
+/* FANTASMA: texto e sem borda */
+.vo-botao--fantasma { color: var(--cor-ligacao); background: transparent; }
+/* PERIGO: vermelho, para cancelar, eliminar ou denunciar */
+.vo-botao--perigo { border-color: var(--cor-erro); color: var(--cor-erro); background: transparent; }
+
+/* Micro-interações: leves, de 150 a 250 ms */
+@media (hover: hover) {
+  .vo-botao--principal:hover { box-shadow: 0 0 var(--esp-5) var(--cor-acao-brilho); transform: translateY(-1px); }
+  .vo-botao--secundario:hover { background: var(--cor-acao-suave); }
+  .vo-botao--fantasma:hover { background: var(--cor-relevo); }
+  .vo-botao--perigo:hover { background: var(--cor-erro-suave); }
+}
+.vo-botao:active { transform: translateY(1px); }
+
+/* Pequeno: mantém o alvo de toque de 44px */
+.vo-botao--pequeno {
+  min-height: var(--alvo-toque);
+  padding: 0 var(--esp-4);
+  font-size: var(--fs-rotulo);
+}
+
+/* Largura total: formulários no telemóvel */
+.vo-botao--bloco { width: 100%; }
+
+/* DESATIVADO: cinzento, sem lima nem violeta */
+.vo-botao:disabled,
+.vo-botao[aria-disabled="true"] {
+  background: var(--cor-desativado);
+  color: var(--cor-desativado-texto);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+.vo-botao[aria-busy="true"] { cursor: progress; }
+
+/* Botão só de ícone: 44px de alvo */
+.vo-botao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: var(--alvo-toque);
+  height: var(--alvo-toque);
+  border-radius: var(--raio-campo);
+  color: var(--cor-texto);
+  transition: background-color var(--duracao);
+}
+@media (hover: hover) {
+  .vo-botao-icone:hover { background: var(--cor-relevo); }
+}
+.vo-botao-icone--contorno { border: var(--borda-fina) solid var(--cor-campo-borda); }
+
+/* Ligação de texto: violeta e sublinhada no claro; branca e sublinhada no escuro */
+.vo-ligacao {
+  color: var(--cor-ligacao);
+  text-decoration: underline;
+  text-decoration-thickness: var(--borda-fina);
+  text-underline-offset: 0.15em;
+  transition: color var(--duracao);
+}
+@media (hover: hover) {
+  .vo-ligacao:hover { text-decoration-thickness: 2px; }
+}
+
+/* Notificação de conta por cima do botão, sem incomodar */
+.vo-botao__contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--esp-4);
+  height: var(--esp-4);
+  padding-inline: var(--esp-1);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 600;
+}
+
+/* Ligação com ícone: um pouco de ar entre o ícone e o texto */
+.vo-ligacao .vo-icone { margin-inline-end: var(--esp-1); vertical-align: -0.2em; }
+

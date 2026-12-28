@@ -1,0 +1,6 @@
+/* ==========================================================================
+   EMPRESAS A SEGUIR
+   Usado em: passo 12 do profissional.
+   Muda aqui o espaçamento da lista de sugestões.
+   ========================================================================== */
+.vo-passo__listas { display: grid; gap: var(--esp-4); }

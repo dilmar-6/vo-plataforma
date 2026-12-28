@@ -1,0 +1,144 @@
+<!-- ==========================================================================
+     CANDIDATOS (recrutador/candidatos)
+     O que trata: a lista de candidatos das vagas da empresa, por vaga e por estado; ninguém é excluído automaticamente.
+     Onde é usado: ecrã recrutador/candidatos.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/recrutador/candidatos.js;
+                 os estilos em css/paginas/recrutador/ambiente.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../../" data-acesso="recrutador">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Candidatos às vagas da sua empresa na VO.">
+  <title>Candidatos · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../../css/base/reset.css">
+  <link rel="stylesheet" href="../../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../../css/paginas/recrutador/ambiente.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../../js/servicos/rotas.js"></script>
+  <script src="../../../js/servicos/armazenamento.js"></script>
+  <script src="../../../js/dados-temporarios/datas.js"></script>
+  <script src="../../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../../js/servicos/dados.js"></script>
+  <script src="../../../js/servicos/validacao.js"></script>
+  <script src="../../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../../js/servicos/sessao.js"></script>
+  <script src="../../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../../js/servicos/formato.js" defer></script>
+  <script src="../../../js/servicos/estados.js" defer></script>
+  <script src="../../../js/servicos/permissoes.js" defer></script>
+  <script src="../../../js/servicos/perfis.js" defer></script>
+  <script src="../../../js/servicos/vagas.js" defer></script>
+  <script src="../../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../../js/servicos/empresas.js" defer></script>
+  <script src="../../../js/servicos/avisos.js" defer></script>
+  <script src="../../../js/servicos/denuncias.js" defer></script>
+  <script src="../../../js/servicos/admin.js" defer></script>
+  <script src="../../../js/servicos/conta.js" defer></script>
+  <script src="../../../js/componentes/icones.js" defer></script>
+  <script src="../../../js/componentes/dom.js" defer></script>
+  <script src="../../../js/componentes/ui.js" defer></script>
+  <script src="../../../js/componentes/formulario.js" defer></script>
+  <script src="../../../js/componentes/contacto.js" defer></script>
+  <script src="../../../js/componentes/cartoes.js" defer></script>
+  <script src="../../../js/componentes/ficha.js" defer></script>
+  <script src="../../../js/componentes/ecra.js" defer></script>
+  <script src="../../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../../js/componentes/mascote.js" defer></script>
+  <script src="../../../js/componentes/menu.js" defer></script>
+  <script src="../../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../../js/componentes/logotipo.js" defer></script>
+  <script src="../../../js/paginas/recrutador/candidatos.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Candidatos"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto">
+      <h1 class="vo-titulo-pagina">Candidatos</h1>
+      <p class="vo-texto vo-texto--secundario">Toda a gente que se candidatou às vagas da empresa. A decisão é sempre sua.</p>
+    </div>
+  </header>
+
+  <div data-alerta hidden></div>
+
+  <form class="vo-filtros" data-filtro-form novalidate>
+    <div class="vo-pesquisa vo-campo">
+      <label class="vo-rotulo vo-visualmente-oculto" for="termo">Procurar candidato</label>
+<span class="vo-icone" data-icone="pesquisa" aria-hidden="true"></span>      <input class="vo-controlo" type="search" id="termo" name="termo" placeholder="Nome do candidato" autocomplete="off">
+    </div>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="vaga">Vaga <span class="vo-campo__opcional">(opcional)</span></label>
+      <select class="vo-controlo" id="vaga" name="vaga" data-opcoes="vagas">
+        <option value="">Escolha</option>
+      </select>
+<span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span>
+    </div>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="estado">Estado <span class="vo-campo__opcional">(opcional)</span></label>
+      <select class="vo-controlo" id="estado" name="estado" data-opcoes="estados">
+        <option value="">Escolha</option>
+      </select>
+<span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span>
+    </div>
+  </form>
+
+  <div data-zona="lista"></div>
+
+    </main>
+
+    <vo-menu tipo="recrutador" ativo="candidatos"></vo-menu>
+  </div>
+
+</body>
+</html>

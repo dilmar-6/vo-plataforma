@@ -1,0 +1,68 @@
+/* ==========================================================================
+   AMBIENTE DE EXEMPLO (página de trabalho em ferramentas/ambiente.html)
+   O que trata: a barra de controlos (troca de ambiente e voltar ao kit) e o bloco
+                 de estado de carregamento.
+   Onde é usado: ferramentas/ambiente.html; não é um ecrã do produto.
+   O que se pode mudar: tudo aqui; a armação e os componentes vêm de layout.css e
+                 de css/componentes/.
+   ========================================================================== */
+
+/* ── BARRA DE CONTROLOS ───────────────────────────────────────────────────── */
+.demo-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-5);
+  padding: var(--esp-4);
+  background: var(--cor-cartao);
+  border: var(--borda-fina) dashed var(--cor-cartao-borda-forte);
+  border-radius: var(--raio-campo);
+}
+.demo-barra__texto { display: grid; gap: var(--esp-1); flex: 1 1 18rem; }
+.demo-barra__texto p { margin: 0; }
+.demo-barra__texto .vo-texto { color: var(--cor-texto-2); }
+.demo-barra__texto strong { color: var(--cor-texto); font-weight: 600; }
+.demo-barra__controlos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+}
+.demo-barra__ambientes {
+  display: inline-flex;
+  padding: var(--esp-1);
+  background: var(--cor-relevo);
+  border-radius: var(--raio-etiqueta);
+}
+.demo-barra__ligacao {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
+  padding: 0 var(--esp-4);
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--cor-texto-2);
+  border-radius: calc(var(--raio-etiqueta) - 2px);
+  transition: background var(--duracao) ease, color var(--duracao) ease;
+}
+.demo-barra__ligacao:hover { color: var(--cor-texto); }
+.demo-barra__ligacao[aria-current="page"] {
+  color: var(--cor-selecionado-texto);
+  background: var(--cor-selecionado);
+}
+.demo-barra__ligacao:focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+
+/* Amostra de progresso: o valor vem de uma classe, não de CSS dentro do HTML */
+.demo-progresso-60 { --progresso: 60%; }
+
+/* ── ESTADO DE CARREGAMENTO ────────────────────────────────────────────────── */
+/* O cartão do estado ocupa a largura toda, abaixo dos dois cartões de cima */
+.demo-cartao-largo { grid-column: 1 / -1; }
+.demo-carregamento {
+  display: grid;
+  gap: var(--esp-4);
+}
+.demo-carregamento .vo-carregando { margin: 0; }

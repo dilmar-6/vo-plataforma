@@ -1,0 +1,111 @@
+<!-- ==========================================================================
+     CONTA SUSPENSA (conta-suspensa)
+     O que trata: explicação e contacto de apoio para contas suspensas ou em eliminação.
+     Onde é usado: ecrã conta-suspensa.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/publicas/conta-suspensa.js;
+                 os estilos em css/paginas/login/fundo.css, css/paginas/login/formulario.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../" data-acesso="publico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Informação sobre o estado da conta.">
+  <title>Conta suspensa · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/paginas/login/fundo.css">
+  <link rel="stylesheet" href="../../css/paginas/login/formulario.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../js/dados-temporarios/datas.js" defer></script>
+  <script src="../../js/dados-temporarios/localidades.js" defer></script>
+  <script src="../../js/dados-temporarios/catalogo.js" defer></script>
+  <script src="../../js/dados-temporarios/utilizadores.js" defer></script>
+  <script src="../../js/dados-temporarios/perfis.js" defer></script>
+  <script src="../../js/dados-temporarios/empresas.js" defer></script>
+  <script src="../../js/dados-temporarios/vagas.js" defer></script>
+  <script src="../../js/dados-temporarios/candidaturas.js" defer></script>
+  <script src="../../js/dados-temporarios/entrevistas.js" defer></script>
+  <script src="../../js/dados-temporarios/notificacoes.js" defer></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js" defer></script>
+  <script src="../../js/servicos/dados.js" defer></script>
+  <script src="../../js/servicos/validacao.js" defer></script>
+  <script src="../../js/servicos/autenticacao-simulada.js" defer></script>
+  <script src="../../js/servicos/sessao.js" defer></script>
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/servicos/denuncias.js" defer></script>
+  <script src="../../js/servicos/admin.js" defer></script>
+  <script src="../../js/servicos/conta.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/contacto.js" defer></script>
+  <script src="../../js/componentes/cartoes.js" defer></script>
+  <script src="../../js/componentes/ficha.js" defer></script>
+  <script src="../../js/componentes/ecra.js" defer></script>
+  <script src="../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/paginas/publicas/conta-suspensa.js" defer></script>
+</head>
+<body class="vo-app">
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="entrada-fundo">
+  <main class="entrada-painel" aria-labelledby="suspensa-titulo">
+    <div class="login-cartao">
+      <div class="login-cartao__topo">
+        <vo-logotipo></vo-logotipo>
+        <h1 class="vo-titulo-pagina login-cartao__titulo" id="suspensa-titulo">Não foi possível entrar</h1>
+      </div>
+      <div data-aviso></div>
+      <div class="vo-pilha" data-acoes></div>
+      <p class="login-cartao__rodape"><a class="vo-ligacao" href="../login/index.html">Voltar ao login</a></p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

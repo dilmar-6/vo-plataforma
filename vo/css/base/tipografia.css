@@ -1,0 +1,108 @@
+/* ==========================================================================
+   TIPOGRAFIA
+   O que trata: os seis tamanhos de texto da plataforma (a fonte vem de fonte-embed.css).
+   Onde é usado: todas as páginas.
+   O que se pode mudar: os tamanhos em variaveis.css; aqui só a montagem.
+   ========================================================================== */
+
+/* A @font-face vive em fonte-embed.css (a Space Grotesk de assets/fontes em base64),
+   para carregar também quando a página é aberta sem servidor. */
+/* Texto e campos: 16px, peso 400, linha 1,5 */
+body {
+  font-family: var(--fonte);
+  font-size: var(--fs-texto);
+  line-height: var(--lh-texto);
+  font-weight: 400;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+/* Título de secção: 20px → 24px, peso 600, linha 1,3 */
+.vo-titulo-seccao {
+  font-size: var(--fs-seccao);
+  font-weight: 600;
+  line-height: var(--lh-titulo-2);
+}
+
+/* Título de cartão: 18px, peso 600, linha 1,3 */
+.vo-titulo-cartao {
+  font-size: var(--fs-cartao);
+  font-weight: 600;
+  line-height: var(--lh-titulo-2);
+}
+
+/* Texto corrente */
+.vo-texto { font-size: var(--fs-texto); line-height: var(--lh-texto); }
+.vo-texto--secundario { color: var(--cor-texto-2); }
+.vo-texto--destaque { font-weight: 600; }
+
+/* Rótulos e botões: 14px a 16px, peso 500, linha 1,4 */
+.vo-rotulo {
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+}
+
+/* Legendas: 13px (mínimo), peso 400, linha 1,4 */
+.vo-legenda {
+  font-size: var(--fs-legenda);
+  font-weight: 400;
+  line-height: var(--lh-rotulo);
+  color: var(--cor-texto-2);
+}
+
+/* Linha pequena por cima dos títulos: área do site ou passo */
+.vo-sobretitulo {
+  font-size: var(--fs-sobretitulo);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-texto-2);
+}
+
+/* Números que não "saltam" ao mudar (contadores, datas, percentagens) */
+.vo-numeros { font-variant-numeric: tabular-nums; }
+
+/* Todos os titulares usam linha curta e peso forte */
+h1,
+h2,
+h3,
+h4 { font-weight: 700; line-height: var(--lh-titulo); }
+
+/* Tablet e computador (a partir de 768px): título de página 40px, secção 24px */
+@media (min-width: 768px) {
+  :root {
+    --fs-pagina: 2.5rem;
+    --fs-seccao: 1.5rem;
+  }
+}
+
+/* Título de página: 28px no telemóvel, 40px a partir de 768px, peso 700, linha 1,2 */
+.vo-titulo-pagina {
+  font-size: var(--fs-pagina);
+  font-weight: 700;
+  line-height: var(--lh-titulo);
+  text-wrap: balance;
+}
+
+/* Número em destaque: contadores e totais */
+.vo-valor {
+  font-size: var(--fs-valor);
+  font-weight: 700;
+  line-height: var(--lh-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mantém o espaço, mas só para leitores de ecrã */
+.vo-visualmente-oculto {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

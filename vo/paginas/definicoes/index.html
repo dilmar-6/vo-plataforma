@@ -1,0 +1,263 @@
+<!-- ==========================================================================
+     DEFINIÇÕES (definicoes)
+     O que trata: aparência (tema), notificações, dados da conta (contacto e palavra-passe), transferência do acesso (recrutador), sugestões e eliminar conta.
+     Onde é usado: ecrã definicoes.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/comuns/definicoes.js;
+                 os estilos em css/paginas/comuns/comuns.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../" data-acesso="interno">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="As suas definições na VO.">
+  <title>Definições · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../css/paginas/comuns/comuns.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+  <script src="../../js/dados-temporarios/datas.js"></script>
+  <script src="../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../js/servicos/dados.js"></script>
+  <script src="../../js/servicos/validacao.js"></script>
+  <script src="../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../js/servicos/sessao.js"></script>
+  <script src="../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/servicos/denuncias.js" defer></script>
+  <script src="../../js/servicos/admin.js" defer></script>
+  <script src="../../js/servicos/conta.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/contacto.js" defer></script>
+  <script src="../../js/componentes/cartoes.js" defer></script>
+  <script src="../../js/componentes/ficha.js" defer></script>
+  <script src="../../js/componentes/ecra.js" defer></script>
+  <script src="../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/componentes/menu.js" defer></script>
+  <script src="../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/paginas/comuns/definicoes.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Definições"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto">
+      <h1 class="vo-titulo-pagina">Definições</h1>
+      <p class="vo-texto vo-texto--secundario">Aparência, avisos, os seus dados e a sua conta. As mudanças aplicam-se de imediato.</p>
+    </div>
+    <div class="vo-fileira vo-fileira--apertada"><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-sair><span class="vo-icone" data-icone="sair" aria-hidden="true"></span>Terminar sessão</button></div>
+  </header>
+
+  <div data-alerta hidden></div>
+
+  <!-- Atalhos para as secções -->
+  <nav class="vo-atalhos" aria-label="Secções das Definições">
+    <ol>
+      <li><a class="vo-ligacao" href="#aparencia" data-atalho="aparencia">Aparência</a></li>
+      <li><a class="vo-ligacao" href="#notificacoes" data-atalho="notificacoes">Notificações</a></li>
+      <li><a class="vo-ligacao" href="#dados" data-atalho="dados">Dados da conta</a></li>
+      <li><a class="vo-ligacao" href="#acesso" data-atalho="acesso">Transferir o acesso</a></li>
+      <li><a class="vo-ligacao" href="#sugestoes" data-atalho="sugestoes">Sugestões</a></li>
+      <li><a class="vo-ligacao" href="#eliminar" data-atalho="eliminar">Eliminar conta</a></li>
+    </ol>
+  </nav>
+
+  <section class="vo-seccao" aria-labelledby="d-aparencia-titulo" id="aparencia">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-aparencia-titulo">Aparência</h2>
+        <p class="vo-texto vo-texto--secundario">Igual ao equipamento, claro ou escuro. Aplica-se já a toda a VO.</p>
+      </div>
+    </div>
+    <fieldset class="vo-campo">
+      <legend class="vo-campo__rotulo vo-rotulo">Tema</legend>
+      <div class="vo-escolhas vo-escolhas--tres">
+<label class="vo-escolha"><input type="radio" name="tema" value="dispositivo" data-tema-opcao><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-escolha__titulo">Igual ao equipamento</span><span class="vo-escolha__texto">Segue o claro ou o escuro do telemóvel ou do computador.</span></label><label class="vo-escolha"><input type="radio" name="tema" value="claro" data-tema-opcao><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-escolha__titulo">Claro</span></label><label class="vo-escolha"><input type="radio" name="tema" value="escuro" data-tema-opcao><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-escolha__titulo">Escuro</span></label>      </div>
+    </fieldset>
+  </section>
+
+  <section class="vo-seccao" aria-labelledby="d-notificacoes-titulo" id="notificacoes">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-notificacoes-titulo">Notificações</h2>
+        <p class="vo-texto vo-texto--secundario">Por onde recebe os avisos da VO e das empresas.</p>
+      </div>
+    </div>
+    <fieldset class="vo-campo">
+      <legend class="vo-campo__rotulo vo-rotulo">Avisos por</legend>
+      <div class="vo-pilha vo-pilha--leve" data-avisos-opcoes>
+<label class="vo-verificacao"><input type="checkbox" name="aviso" value="plataforma" checked disabled><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-verificacao__texto"><strong>Dentro da VO</strong><span class="vo-verificacao__ajuda">Sempre ligado: os avisos ficam em Notificações.</span></span></label><label class="vo-verificacao"><input type="checkbox" name="aviso" value="email"><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-verificacao__texto"><strong>E-mail</strong></span></label><label class="vo-verificacao"><input type="checkbox" name="aviso" value="sms"><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-verificacao__texto"><strong>SMS</strong><span class="vo-verificacao__ajuda">Para confirmar a conta e, para quem só tem telefone, também para entrevistas.</span></span></label>      </div>
+    </fieldset>
+  </section>
+
+  <section class="vo-seccao" aria-labelledby="d-dados-titulo" id="dados">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-dados-titulo">Dados da conta</h2>
+        <p class="vo-texto vo-texto--secundario">O e-mail ou o telefone com que entra, e a palavra-passe.</p>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-zona="dados"></dl></div>
+    <div class="vo-formulario__acoes">
+      <button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="contacto" aria-expanded="false" aria-controls="contacto-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Mudar o e-mail ou o telefone</button>
+      <button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="passe" aria-expanded="false" aria-controls="passe-form"><span class="vo-icone" data-icone="chave" aria-hidden="true"></span>Mudar a palavra-passe</button>
+    </div>
+
+    <form class="vo-formulario vo-estreito" id="contacto-form" data-formulario="contacto" hidden novalidate>
+      <p class="vo-texto">Deixe pelo menos um contacto: é com ele que entra na VO.</p>
+      <div class="vo-campo">
+        <label class="vo-campo__rotulo vo-rotulo" for="email">E-mail</label>
+        <input class="vo-controlo" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
+      </div>
+      <div class="vo-campo">
+        <label class="vo-campo__rotulo vo-rotulo" for="telefone">Telefone <span class="vo-campo__opcional">(opcional)</span></label>
+        <div class="vo-telefone"><span class="vo-telefone__prefixo" aria-hidden="true">+244</span><input class="vo-controlo" id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="912 345 678"></div>
+        <p class="vo-ajuda" id="telefone-ajuda">9 algarismos, começados por 9.</p>
+      </div>
+      <div class="vo-formulario__acoes"><button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar contacto</button><button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button></div>
+    </form>
+
+    <form class="vo-formulario vo-estreito" id="passe-form" data-formulario="passe" hidden novalidate>
+      <div class="vo-campo vo-campo-senha">
+        <label class="vo-campo__rotulo vo-rotulo" for="atual">Palavra-passe atual</label>
+        <input class="vo-controlo" id="atual" name="atual" type="password" autocomplete="current-password" required>
+        <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="atual" aria-pressed="false" aria-label="Mostrar palavra-passe"><span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span><span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span></button>
+      </div>
+      <div class="vo-campo vo-campo-senha">
+        <label class="vo-campo__rotulo vo-rotulo" for="nova">Nova palavra-passe</label>
+        <input class="vo-controlo" id="nova" name="nova" type="password" autocomplete="new-password" required>
+        <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="nova" aria-pressed="false" aria-label="Mostrar palavra-passe"><span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span><span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span></button>
+      </div>
+      <div class="vo-campo vo-campo-senha">
+        <label class="vo-campo__rotulo vo-rotulo" for="confirmar">Confirme a nova palavra-passe</label>
+        <input class="vo-controlo" id="confirmar" name="confirmar" type="password" autocomplete="new-password" required>
+        <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="confirmar" aria-pressed="false" aria-label="Mostrar palavra-passe"><span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span><span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span></button>
+      </div>
+      <div class="vo-formulario__acoes"><button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Mudar a palavra-passe</button><button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button></div>
+    </form>
+  </section>
+
+  <section class="vo-seccao" aria-labelledby="d-acesso-titulo" id="acesso">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-acesso-titulo">Transferir o acesso</h2>
+        <p class="vo-texto vo-texto--secundario">Se deixou de ser quem recruta, peça à equipa da VO que passe o acesso a quem vai tratar das vagas.</p>
+      </div>
+    </div>
+    <div class="vo-formulario__acoes"><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="acesso" aria-expanded="false" aria-controls="acesso-form"><span class="vo-icone" data-icone="partilhar" aria-hidden="true"></span>Pedir a transferência</button></div>
+
+    <form class="vo-formulario vo-estreito" id="acesso-form" data-formulario="acesso" hidden novalidate>
+      <div class="vo-campo">
+        <label class="vo-campo__rotulo vo-rotulo" for="contacto_novo">Contacto de quem vai recrutar</label>
+        <input class="vo-controlo" id="contacto_novo" name="contacto_novo" type="text" maxlength="80" placeholder="E-mail ou telefone">
+        <p class="vo-ajuda" id="contacto_novo-ajuda">A equipa da VO contacta essa pessoa.</p>
+      </div>
+      <div class="vo-campo">
+        <label class="vo-campo__rotulo vo-rotulo" for="motivo">Porquê</label>
+        <textarea class="vo-controlo" id="motivo" name="motivo" rows="3" maxlength="300" required></textarea>
+      </div>
+      <div class="vo-formulario__acoes"><button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A enviar...">Enviar pedido</button><button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button></div>
+    </form>
+  </section>
+
+  <section class="vo-seccao" aria-labelledby="d-sugestoes-titulo" id="sugestoes">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-sugestoes-titulo">Sugestões</h2>
+        <p class="vo-texto vo-texto--secundario">Diga-nos o que podemos melhorar. A equipa da VO lê todas.</p>
+      </div>
+    </div>
+    <div class="vo-formulario__acoes"><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="sugestao" aria-expanded="false" aria-controls="sugestao-form"><span class="vo-icone" data-icone="sugestao" aria-hidden="true"></span>Escrever uma sugestão</button></div>
+
+    <form class="vo-formulario vo-estreito" id="sugestao-form" data-formulario="sugestao" hidden novalidate>
+      <div class="vo-campo">
+        <label class="vo-campo__rotulo vo-rotulo" for="sugestao">A sua sugestão</label>
+        <textarea class="vo-controlo" id="sugestao" name="sugestao" rows="4" maxlength="500" required></textarea>
+        <p class="vo-ajuda" id="sugestao-ajuda">Até 500 caracteres.</p>
+      </div>
+      <div class="vo-formulario__acoes"><button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A enviar...">Enviar sugestão</button><button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button></div>
+    </form>
+  </section>
+
+  <section class="vo-seccao" aria-labelledby="d-eliminar-titulo" id="eliminar">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="d-eliminar-titulo">Eliminar conta</h2>
+        <p class="vo-texto vo-texto--secundario">A conta desativa-se de imediato e apaga-se passados 30 dias. Leia o que acontece antes de confirmar.</p>
+      </div>
+    </div>
+    <div class="vo-pilha" data-zona="consequencias"></div>
+    <div class="vo-formulario__acoes"><button type="button" class="vo-botao vo-botao--perigo" data-eliminar><span class="vo-icone" data-icone="eliminar" aria-hidden="true"></span>Eliminar a minha conta</button></div>
+  </section>
+
+
+    </main>
+
+    <vo-menu></vo-menu>
+  </div>
+
+</body>
+</html>

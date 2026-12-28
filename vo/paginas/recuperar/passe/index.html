@@ -1,0 +1,127 @@
+<!-- ==========================================================================
+     NOVA PALAVRA-PASSE (recuperar/passe)
+     O que trata: escolher uma nova palavra-passe depois de confirmar o código.
+     Onde é usado: ecrã recuperar/passe.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/publicas/recuperar-passe.js;
+                 os estilos em css/paginas/login/fundo.css, css/paginas/login/formulario.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../../" data-acesso="publico">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Escolher uma nova palavra-passe para a conta.">
+  <title>Nova palavra-passe · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../../css/base/reset.css">
+  <link rel="stylesheet" href="../../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../../css/paginas/login/fundo.css">
+  <link rel="stylesheet" href="../../../css/paginas/login/formulario.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../../js/servicos/rotas.js"></script>
+  <script src="../../../js/servicos/armazenamento.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../../js/dados-temporarios/datas.js" defer></script>
+  <script src="../../../js/dados-temporarios/localidades.js" defer></script>
+  <script src="../../../js/dados-temporarios/catalogo.js" defer></script>
+  <script src="../../../js/dados-temporarios/utilizadores.js" defer></script>
+  <script src="../../../js/dados-temporarios/perfis.js" defer></script>
+  <script src="../../../js/dados-temporarios/empresas.js" defer></script>
+  <script src="../../../js/dados-temporarios/vagas.js" defer></script>
+  <script src="../../../js/dados-temporarios/candidaturas.js" defer></script>
+  <script src="../../../js/dados-temporarios/entrevistas.js" defer></script>
+  <script src="../../../js/dados-temporarios/notificacoes.js" defer></script>
+  <script src="../../../js/dados-temporarios/denuncias-pedidos.js" defer></script>
+  <script src="../../../js/servicos/dados.js" defer></script>
+  <script src="../../../js/servicos/validacao.js" defer></script>
+  <script src="../../../js/servicos/autenticacao-simulada.js" defer></script>
+  <script src="../../../js/servicos/sessao.js" defer></script>
+  <script src="../../../js/servicos/formato.js" defer></script>
+  <script src="../../../js/servicos/estados.js" defer></script>
+  <script src="../../../js/servicos/permissoes.js" defer></script>
+  <script src="../../../js/servicos/perfis.js" defer></script>
+  <script src="../../../js/servicos/vagas.js" defer></script>
+  <script src="../../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../../js/servicos/empresas.js" defer></script>
+  <script src="../../../js/servicos/avisos.js" defer></script>
+  <script src="../../../js/servicos/denuncias.js" defer></script>
+  <script src="../../../js/servicos/admin.js" defer></script>
+  <script src="../../../js/servicos/conta.js" defer></script>
+  <script src="../../../js/componentes/icones.js" defer></script>
+  <script src="../../../js/componentes/dom.js" defer></script>
+  <script src="../../../js/componentes/ui.js" defer></script>
+  <script src="../../../js/componentes/formulario.js" defer></script>
+  <script src="../../../js/componentes/contacto.js" defer></script>
+  <script src="../../../js/componentes/cartoes.js" defer></script>
+  <script src="../../../js/componentes/ficha.js" defer></script>
+  <script src="../../../js/componentes/ecra.js" defer></script>
+  <script src="../../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../../js/componentes/mascote.js" defer></script>
+  <script src="../../../js/componentes/logotipo.js" defer></script>
+  <script src="../../../js/paginas/publicas/recuperar-passe.js" defer></script>
+</head>
+<body class="vo-app">
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="entrada-fundo">
+  <main class="entrada-painel" aria-labelledby="recuperar-passe-titulo">
+    <div class="login-cartao">
+      <div class="login-cartao__topo">
+        <vo-logotipo></vo-logotipo>
+        <h1 class="vo-titulo-pagina login-cartao__titulo" id="recuperar-passe-titulo">Nova palavra-passe</h1>
+        <p class="vo-texto vo-texto--secundario">Código confirmado. Escolha uma palavra-passe nova.</p>
+      </div>
+      <div data-alerta hidden></div>
+      <form class="vo-formulario" id="passe-form" novalidate>
+        <div class="vo-campo vo-campo-senha">
+          <label class="vo-campo__rotulo vo-rotulo" for="palavra_passe">Palavra-passe nova</label>
+          <input class="vo-controlo" id="palavra_passe" name="palavra_passe" type="password" autocomplete="new-password" aria-describedby="palavra_passe-ajuda">
+          <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="palavra_passe" aria-pressed="false" aria-label="Mostrar palavra-passe">
+            <span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span><span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span>
+          </button>
+          <p class="vo-ajuda" id="palavra_passe-ajuda">Pelo menos 8 caracteres.</p>
+        </div>
+        <div class="vo-campo">
+          <label class="vo-campo__rotulo vo-rotulo" for="palavra_passe2">Repita a palavra-passe</label>
+          <input class="vo-controlo" id="palavra_passe2" name="palavra_passe2" type="password" autocomplete="new-password">
+        </div>
+        <div class="vo-formulario__acoes">
+          <button class="vo-botao vo-botao--principal vo-botao--bloco" type="submit" data-ao-enviar="A guardar...">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+/* ==========================================================================
+   DATA DE NASCIMENTO
+   Usado em: passos do profissional e do recrutador com dia, mês e ano.
+   Muda aqui a largura das três listas.
+   ========================================================================== */
+.vo-campos--data { grid-template-columns: 4.5rem minmax(0, 1fr) 5.5rem; }
+@media (min-width: 768px) {
+  .vo-campos--data { grid-template-columns: 6rem minmax(0, 1fr) 7rem; }
+}

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   PROGRESSO
+   O que trata: barra de progresso do perfil e dos passos.
+   Onde é usado: cabeçalho de perfil, Início do profissional, passos, resumo.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css.
+   Regras: violeta no claro, lima no escuro. O valor vem de --progresso (0% a 100%),
+           definido pelo componente de progresso a partir de aria-valuenow.
+   ========================================================================== */
+.vo-progresso { display: grid; gap: var(--esp-2); }
+.vo-progresso__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+.vo-progresso__rotulo,
+.vo-progresso__valor {
+  font-size: var(--fs-rotulo);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+}
+.vo-progresso__valor { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Trilho e barra */
+.vo-progresso__trilho {
+  height: 0.5rem;
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-relevo-2);
+  overflow: hidden;
+}
+.vo-progresso__barra {
+  width: var(--progresso, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cor-progresso);
+  transition: width var(--duracao-barra) ease-out;
+}
+.vo-progresso--fina .vo-progresso__trilho { height: var(--esp-1); }

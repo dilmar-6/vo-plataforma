@@ -1,0 +1,91 @@
+/* ==========================================================================
+   CABEÇALHO (header)
+   O que trata: barra translúcida presa ao topo com marca, título do ecrã,
+                 notificações, utilizador e Definições.
+   Onde é usado: componente <vo-cabecalho> em todos os ecrãs internos.
+   O que se pode mudar: a altura em variaveis.css (alt-cabecalho).
+   ========================================================================== */
+vo-cabecalho { display: contents; }
+
+.vo-cabecalho__barra {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  height: var(--alt-cabecalho);
+  padding-inline: var(--esp-4);
+  background: var(--cor-translucido);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: var(--borda-fina) solid var(--cor-cartao-borda);
+}
+@media (min-width: 1024px) {
+  .vo-cabecalho__barra { padding-inline: var(--esp-6); }
+}
+
+/* Marca: no telemóvel e tablet; no computador vive no menu lateral */
+.vo-cabecalho__marca { display: inline-flex; }
+@media (min-width: 1024px) {
+  .vo-cabecalho__marca { display: none; }
+}
+
+/* Título do ecrã e área */
+.vo-cabecalho__texto { flex: 1 1 0; min-width: 0; display: grid; gap: 0; }
+.vo-cabecalho__contexto { color: var(--cor-texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vo-cabecalho__titulo {
+  font-size: var(--fs-cartao);
+  font-weight: 600;
+  line-height: var(--lh-titulo-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ações: notificações, Definições e utilizador */
+.vo-cabecalho__acoes { display: flex; align-items: center; gap: var(--esp-1); }
+.vo-cabecalho__notificacoes { position: relative; }
+.vo-cabecalho__contador {
+  position: absolute;
+  top: var(--esp-1);
+  right: var(--esp-1);
+  min-width: var(--esp-4);
+  height: var(--esp-4);
+  padding-inline: var(--esp-1);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 600;
+  line-height: var(--esp-4);
+  text-align: center;
+}
+
+/* Utilizador: avatar e nome; no telemóvel só o avatar */
+.vo-cabecalho__utilizador {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo-toque);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+.vo-cabecalho__nome {
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: var(--fs-rotulo);
+}
+@media (max-width: 1023px) {
+  .vo-cabecalho__nome { display: none; }
+}
+
+/* No telemóvel só o título do ecrã (sem contexto nem fotografia, para caber) */
+@media (max-width: 767px) {
+  .vo-cabecalho__contexto { display: none; }
+  .vo-cabecalho__utilizador { display: none; }
+}
+

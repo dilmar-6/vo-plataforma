@@ -1,0 +1,108 @@
+/* ==========================================================================
+   PASSOS
+   O que trata: armação comum a todos os passos de criação (profissional e recrutador):
+                 marca, progresso, título, rascunho guardado, "Voltar" e "Continuar".
+   Onde é usado: paginas/profissional/passos/*, paginas/recrutador/passos/*.
+   O que se pode mudar: medidas em variaveis.css; comportamento em js/componentes/passos.js.
+   Regras: barra de progresso, "Voltar" e um botão principal "Continuar" por ecrã;
+           o que foi escrito guarda-se sozinho.
+   ========================================================================== */
+.vo-passo {
+  display: grid;
+  gap: var(--esp-5);
+  width: 100%;
+  width: 100%;
+  max-width: calc(var(--largura-form) + var(--esp-6));
+  margin-inline: auto;
+  padding: var(--esp-5) var(--esp-4) var(--esp-8);
+}
+/* Computador: margem lateral de 32px */
+@media (min-width: 1024px) {
+  .vo-passo { max-width: calc(var(--largura-form) + var(--esp-8)); padding-inline: var(--esp-6); }
+}
+
+/* Topo: logótipo à esquerda, sair à direita */
+.vo-passo__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  min-height: var(--alvo-toque);
+}
+
+/* Título do passo com a linha "Passo X de N" */
+.vo-passo__cabecalho { display: grid; gap: var(--esp-3); }
+.vo-passo__cabecalho > :last-child { margin-block-end: 0; }
+
+/* Linha de rascunho: "Guardado automaticamente às 14:32" */
+.vo-passo__rascunho { min-height: var(--lh-rotulo); }
+
+/* Corpo do passo */
+.vo-passo__corpo { display: grid; gap: var(--esp-5); }
+
+/* Navegação: em cima no telemóvel, lado a lado no tablet e computador */
+.vo-passo__navegacao { display: grid; gap: var(--esp-3); }
+@media (min-width: 768px) {
+  /* Cada botão com a largura do seu texto, para rótulos compridos não partirem em duas linhas */
+  .vo-passo__navegacao { grid-auto-flow: column; grid-auto-columns: minmax(11rem, auto); justify-content: end; }
+  .vo-passo__navegacao > :only-child,
+  .vo-passo__navegacao > :last-child:not(:first-child) { max-width: 18rem; }
+}
+.vo-passo__salto { display: grid; justify-items: center; }
+
+/* Dica ao lado de um mascote pequeno: 64px */
+.vo-dica {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--raio-campo);
+  background: var(--cor-relevo);
+}
+.vo-dica__texto { font-size: var(--fs-texto); line-height: var(--lh-texto); color: var(--cor-texto-2); }
+.vo-dica__texto strong { color: var(--cor-texto); font-weight: 600; }
+
+/* Duas escolhas grandes: "Procuro trabalho" ou "Quero recrutar" */
+.vo-escolhas-grandes { display: grid; gap: var(--esp-4); }
+@media (min-width: 768px) {
+  .vo-escolhas-grandes { grid-template-columns: 1fr 1fr; }
+}
+.vo-escolha-grande {
+  align-content: start;
+  display: grid;
+  align-items: start;
+  justify-items: start;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border-radius: var(--raio-cartao);
+  transition: border-color var(--duracao), box-shadow var(--duracao), transform var(--duracao);
+}
+@media (hover: hover) {
+  .vo-escolha-grande:hover {
+    border-color: var(--cor-cartao-borda-forte);
+    box-shadow: 0 var(--esp-2) var(--esp-4) var(--cor-sombra);
+    transform: translateY(-2px);
+  }
+}
+.vo-escolha-grande .vo-verificacao__marca { width: 2.75rem; height: 2.75rem; border-radius: var(--raio-campo); }
+.vo-escolha-grande .vo-verificacao__marca .vo-icone { width: 1.5rem; height: 1.5rem; }
+.vo-escolha-grande .vo-escolha__titulo { flex: none; font-size: var(--fs-cartao); font-weight: 600; line-height: var(--lh-titulo-2); }
+.vo-escolha-grande .vo-escolha__texto { flex: none; font-size: var(--fs-texto); color: var(--cor-texto-2); line-height: var(--lh-texto); }
+
+/* Resumo: linha por ponto, com "Editar" à direita */
+.vo-resumo { display: grid; gap: 0; border: var(--borda-fina) solid var(--cor-cartao-borda); border-radius: var(--raio-cartao); background: var(--cor-cartao); overflow: hidden; }
+.vo-resumo__linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+}
+@media (min-width: 768px) {
+  .vo-resumo__linha { padding: var(--esp-4) var(--esp-5); }
+}
+.vo-resumo__linha + .vo-resumo__linha { border-top: var(--borda-fina) solid var(--cor-cartao-borda); }
+.vo-resumo__rotulo { display: block; color: var(--cor-texto-2); font-size: var(--fs-legenda); line-height: var(--lh-rotulo); }
+.vo-resumo__valor { font-size: var(--fs-texto); line-height: var(--lh-texto); overflow-wrap: anywhere; }
+.vo-resumo__valor--vazio { color: var(--cor-texto-2); font-style: italic; }

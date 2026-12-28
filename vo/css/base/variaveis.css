@@ -1,0 +1,101 @@
+/* ==========================================================================
+   VARIÁVEIS
+   O que trata: cores, espaçamentos, medidas e tamanhos de texto da plataforma.
+   Onde é usado: todas as páginas, antes de qualquer outro estilo.
+   O que se pode mudar: tudo aqui; nenhum componente escreve valores à mão.
+   ========================================================================== */
+:root {
+  /* Fonte: ficheiros locais em assets/fontes/ (sem ligação externa) */
+  --fonte: "Space Grotesk", system-ui, sans-serif;
+
+  /* CORES DE MARCA: não introduzir outras */
+  --cor-preto: #0D0D0D;
+  --cor-branco: #FFFFFF;
+  --cor-violeta: #613DC1;
+  --cor-lima: #D7F204;
+
+  /* ESTADOS: vermelho e âmbar, tons a aprovar pela UX */
+  --cor-erro: #C62828;
+  --cor-erro-suave: rgba(198, 40, 40, 0.10);
+  --cor-aviso: #A85B00;
+  --cor-aviso-suave: rgba(255, 193, 61, 0.20);
+
+  /* ESPAÇAMENTOS: muda aqui para apertar ou abrir toda a plataforma */
+  --esp-1: 0.25rem;  /*  4px: ícone e texto pequeno */
+  --esp-2: 0.5rem;   /*  8px: rótulo e campo */
+  --esp-3: 0.75rem;  /* 12px: entre etiquetas */
+  --esp-4: 1rem;     /* 16px: entre campos e cartões no telemóvel */
+  --esp-5: 1.5rem;   /* 24px: dentro de cartões e entre cartões */
+  --esp-6: 2rem;     /* 32px: entre grupos */
+  --esp-7: 3rem;     /* 48px: entre secções */
+  --esp-8: 4rem;     /* 64px: respiro de topo no computador */
+
+  /* MEDIDAS */
+  --raio-etiqueta: 8px;
+  --raio-campo: 12px;
+  --raio-cartao: 20px;
+  --alt-campo: 48px;         /* altura mínima de campos e botões */
+  --alvo-toque: 44px;        /* alvo de toque nunca abaixo disto */
+  --largura-conteudo: 1200px;
+  --largura-form: 480px;     /* formulários e passos */
+  --largura-menu: 248px;     /* menu lateral no computador */
+  --alt-cabecalho: 64px;
+  --alt-menu-inferior: 64px; /* barra de menu no telemóvel e tablet */
+  --borda-fina: 1px;
+  --duracao: 200ms;          /* transições de 150 a 250 ms */
+  --duracao-barra: 250ms;
+
+  /* Tamanhos de texto em rem (16px = 1rem) */
+  --fs-pagina: 1.75rem;      /* 28px no telemóvel, 40px no computador */
+  --fs-seccao: 1.25rem;      /* 20px no telemóvel, 24px no computador */
+  --fs-cartao: 1.125rem;     /* 18px */
+  --fs-texto: 1rem;          /* 16px */
+  --fs-rotulo: 0.875rem;     /* 14px a 16px */
+  --fs-legenda: 0.8125rem;   /* 13px: mínimo */
+  --fs-sobretitulo: 0.875rem;
+  --fs-valor: 2rem;          /* números em destaque */
+  --lh-titulo: 1.2;
+  --lh-titulo-2: 1.3;
+  --lh-texto: 1.5;
+  --lh-rotulo: 1.4;
+
+  /* SEMÂNTICAS DO TEMA CLARO (branco): o escuro só as substitui em tema-escuro.css */
+  --cor-fundo: var(--cor-branco);
+  --cor-translucido: rgba(255, 255, 255, 0.78);   /* painéis translúcidos: menu, cabeçalho, login */
+  --cor-cartao: var(--cor-branco);
+  --cor-cartao-borda: rgba(13, 13, 13, 0.12);     /* borda cinzenta fina */
+  --cor-cartao-borda-forte: rgba(13, 13, 13, 0.22);
+  --cor-campo-borda: rgba(13, 13, 13, 0.34);
+  --cor-relevo: rgba(13, 13, 13, 0.06);           /* fundos neutros suaves */
+  --cor-relevo-2: rgba(13, 13, 13, 0.10);
+  --cor-sombra: rgba(13, 13, 13, 0.10);
+  --cor-texto: var(--cor-preto);
+  --cor-texto-2: rgba(13, 13, 13, 0.65);          /* texto secundário */
+  --cor-acao: var(--cor-violeta);                 /* botão principal no claro */
+  --cor-acao-texto: var(--cor-branco);
+  --cor-acao-brilho: rgba(97, 61, 193, 0.32);      /* brilho suave do botão principal */
+  --cor-acao-suave: rgba(97, 61, 193, 0.08);
+  --cor-progresso: var(--cor-violeta);             /* barra de progresso no claro */
+  --cor-secundario: var(--cor-violeta);           /* botão secundário: borda e texto */
+  --cor-ligacao: var(--cor-violeta);
+  --cor-foco: var(--cor-violeta);                 /* contorno de foco no claro */
+  --cor-realce: var(--cor-lima);                  /* selo "Novo" e sucesso */
+  --cor-realce-texto: var(--cor-preto);
+  --cor-realce-suave: rgba(215, 242, 4, 0.18);    /* fundo suave de sucesso */
+  --cor-selecionado: var(--cor-violeta);           /* etiqueta selecionada: violeta, texto branco nos dois temas */
+  --cor-selecionado-texto: var(--cor-branco);
+  --cor-menu-ativo: var(--cor-violeta);            /* item ativo do menu: violeta, texto branco nos dois temas */
+  --cor-menu-ativo-texto: var(--cor-branco);
+  --cor-desativado: rgba(13, 13, 13, 0.12);      /* cinzento, sem lima nem violeta */
+  --cor-desativado-texto: rgba(13, 13, 13, 0.38);
+  --cor-veu: rgba(13, 13, 13, 0.55);             /* fundo escuro atrás dos diálogos */
+  --cor-sombra-sobre-realce: rgba(13, 13, 13, 0.18); /* hover de botões sobre violeta */
+
+  /* Gradiente difuso violeta e lima: só no login e nas boas-vindas */
+  --gradiente-entrada:
+    radial-gradient(60% 50% at 12% 8%, rgba(97, 61, 193, 0.20) 0%, rgba(97, 61, 193, 0) 100%),
+    radial-gradient(45% 40% at 92% 92%, rgba(215, 242, 4, 0.22) 0%, rgba(215, 242, 4, 0) 100%);
+}
+
+/* VÉU: o fundo atrás dos diálogos não herda variáveis, por isso a cor fica aqui */
+::backdrop { background: var(--cor-veu); }

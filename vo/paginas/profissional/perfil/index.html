@@ -1,0 +1,414 @@
+<!-- ==========================================================================
+     PERFIL (profissional/perfil)
+     O que trata: o perfil do profissional: o que se vê de fora, os dados privados, e a edição de cada ponto (passos e secções).
+     Onde é usado: ecrã profissional/perfil.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/profissional/perfil.js;
+                 os estilos em css/paginas/profissional/ambiente.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../../" data-acesso="profissional">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="O seu perfil na VO.">
+  <title>Perfil · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../../css/base/reset.css">
+  <link rel="stylesheet" href="../../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../../css/paginas/profissional/ambiente.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../../js/servicos/rotas.js"></script>
+  <script src="../../../js/servicos/armazenamento.js"></script>
+  <script src="../../../js/dados-temporarios/datas.js"></script>
+  <script src="../../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../../js/servicos/dados.js"></script>
+  <script src="../../../js/servicos/validacao.js"></script>
+  <script src="../../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../../js/servicos/sessao.js"></script>
+  <script src="../../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../../js/servicos/formato.js" defer></script>
+  <script src="../../../js/servicos/estados.js" defer></script>
+  <script src="../../../js/servicos/permissoes.js" defer></script>
+  <script src="../../../js/servicos/perfis.js" defer></script>
+  <script src="../../../js/servicos/vagas.js" defer></script>
+  <script src="../../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../../js/servicos/empresas.js" defer></script>
+  <script src="../../../js/servicos/avisos.js" defer></script>
+  <script src="../../../js/servicos/denuncias.js" defer></script>
+  <script src="../../../js/servicos/admin.js" defer></script>
+  <script src="../../../js/servicos/conta.js" defer></script>
+  <script src="../../../js/componentes/icones.js" defer></script>
+  <script src="../../../js/componentes/dom.js" defer></script>
+  <script src="../../../js/componentes/ui.js" defer></script>
+  <script src="../../../js/componentes/formulario.js" defer></script>
+  <script src="../../../js/componentes/contacto.js" defer></script>
+  <script src="../../../js/componentes/cartoes.js" defer></script>
+  <script src="../../../js/componentes/ficha.js" defer></script>
+  <script src="../../../js/componentes/ecra.js" defer></script>
+  <script src="../../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../../js/componentes/mascote.js" defer></script>
+  <script src="../../../js/componentes/menu.js" defer></script>
+  <script src="../../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../../js/componentes/logotipo.js" defer></script>
+  <script src="../../../js/paginas/profissional/perfil.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Perfil"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto">
+      <h1 class="vo-titulo-pagina">O seu perfil</h1>
+      <p class="vo-texto vo-texto--secundario">É assim que as empresas o encontram. Edite cada ponto; o que é privado nunca aparece nas pesquisas.</p>
+    </div>
+    <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" data-link-publico><span class="vo-icone" data-icone="olho" aria-hidden="true"></span>Ver perfil público</a></div>
+  </header>
+
+  <div data-alerta hidden></div>
+
+  <!-- Topo: fotografia, nome, "Perfil X% completo" e o próximo passo -->
+  <div data-zona="perfil"></div>
+
+  <!-- Dados privados: não aparecem no perfil público nem nas pesquisas -->
+  <section class="vo-seccao" aria-labelledby="privados-titulo">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="privados-titulo">Dados privados</h2>
+        <p class="vo-texto vo-texto--secundario">Não aparecem no seu perfil público nem nas pesquisas. O seu CV e as suas candidaturas também são privados.</p>
+      </div>
+      <p><a class="vo-ligacao" data-link-definicoes>Mudar o telefone ou o e-mail nas Definições</a></p>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="privados"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-identidade-titulo" id="seccao-identidade">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-identidade-titulo">Quem é</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/1/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Foto</a><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/2/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Nome</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="identidade"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-local-titulo" id="seccao-local">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-local-titulo">Província e município</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/4/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="local"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-area-titulo" id="seccao-area">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-area-titulo">Área e profissão</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/5/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Área</a><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/6/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Profissão</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="area"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-anos-titulo" id="seccao-anos">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-anos-titulo">Anos de profissão</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/8/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="anos"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-habilidades-titulo" id="seccao-habilidades">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-habilidades-titulo">Habilidades</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/9/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="habilidades"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-disponibilidade-titulo" id="seccao-disponibilidade">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-disponibilidade-titulo">Disponibilidade</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/10/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="disponibilidade"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-interesses-titulo" id="seccao-interesses">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-interesses-titulo">Vagas que quer ver</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/11/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="interesses"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-seccao--leve" aria-labelledby="ver-seguidas-titulo" id="seccao-seguidas">
+    <div class="vo-seccao__cabecalho">
+      <div class="vo-fileira vo-fileira--entre">
+        <h2 class="vo-titulo-seccao" id="ver-seguidas-titulo">Empresas a seguir</h2>
+        <div class="vo-fileira vo-fileira--apertada"><a class="vo-botao vo-botao--secundario vo-botao--pequeno" href="../../../paginas/profissional/passos/12/index.html"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span>Editar</a></div>
+      </div>
+    </div>
+    <div class="vo-cartao"><dl class="vo-dados" data-ver="seguidas"></dl></div>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-biografia-titulo" id="seccao-biografia">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-biografia-titulo">Apresentação</h2>
+        <p class="vo-texto vo-texto--secundario">Duas ou três linhas sobre si: é o primeiro que a empresa lê.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="biografia" aria-expanded="false" aria-controls="biografia-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="biografia"></div>
+    <form class="vo-formulario" id="biografia-form" data-formulario="biografia" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="biografia-biografia">Biografia</label>
+      <textarea class="vo-controlo" id="biografia-biografia" name="biografia" rows="5" maxlength="400" required></textarea>
+    </div>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-experiencia-titulo" id="seccao-experiencia">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-experiencia-titulo">Experiência</h2>
+        <p class="vo-texto vo-texto--secundario">O que já fez, onde e quando.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="experiencia" aria-expanded="false" aria-controls="experiencia-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="experiencia"></div>
+    <form class="vo-formulario" id="experiencia-form" data-formulario="experiencia" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-funcao">Função</label>
+      <input class="vo-controlo" id="experiencia-funcao" name="funcao" type="text" maxlength="80" required>
+    </div>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-tipo">Tipo de contrato</label>
+      <select class="vo-controlo" id="experiencia-tipo" name="tipo" data-opcoes="tipo_experiencia" required>
+        <option value="">Escolha</option>
+      </select>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-local">Empresa ou local <span class="vo-campo__opcional">(opcional)</span></label>
+      <input class="vo-controlo" id="experiencia-local" name="local" type="text" maxlength="80">
+    </div>
+    <div class="vo-campos vo-campos--par">
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-inicio">Desde (mês e ano)</label>
+      <input class="vo-controlo" id="experiencia-inicio" name="inicio" type="month" required>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-fim">Até (vazio se ainda lá está) <span class="vo-campo__opcional">(opcional)</span></label>
+      <input class="vo-controlo" id="experiencia-fim" name="fim" type="month">
+    </div>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="experiencia-descricao">O que fez <span class="vo-campo__opcional">(opcional)</span></label>
+      <textarea class="vo-controlo" id="experiencia-descricao" name="descricao" rows="3" maxlength="300"></textarea>
+    </div>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-formacao-titulo" id="seccao-formacao">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-formacao-titulo">Formação</h2>
+        <p class="vo-texto vo-texto--secundario">Cursos e graus que tem, do mais recente ao mais antigo.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="formacao" aria-expanded="false" aria-controls="formacao-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="formacao"></div>
+    <form class="vo-formulario" id="formacao-form" data-formulario="formacao" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="formacao-nivel">Nível</label>
+      <select class="vo-controlo" id="formacao-nivel" name="nivel" data-opcoes="nivel_formacao" required>
+        <option value="">Escolha</option>
+      </select>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="formacao-curso">Curso</label>
+      <input class="vo-controlo" id="formacao-curso" name="curso" type="text" maxlength="80" required>
+    </div>
+    <div class="vo-campos vo-campos--par">
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="formacao-instituicao">Escola ou instituto <span class="vo-campo__opcional">(opcional)</span></label>
+      <input class="vo-controlo" id="formacao-instituicao" name="instituicao" type="text" maxlength="80">
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="formacao-ano">Ano de conclusão <span class="vo-campo__opcional">(opcional)</span></label>
+      <input class="vo-controlo" id="formacao-ano" name="ano" type="number" min="1950" max="2100" step="1" inputmode="numeric">
+    </div>
+    </div>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-idiomas-titulo" id="seccao-idiomas">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-idiomas-titulo">Idiomas</h2>
+        <p class="vo-texto vo-texto--secundario">Os idiomas que fala e o nível de cada um.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="idiomas" aria-expanded="false" aria-controls="idiomas-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="idiomas"></div>
+    <form class="vo-formulario" id="idiomas-form" data-formulario="idiomas" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+    <div class="vo-campos vo-campos--par">
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="idiomas-nome">Idioma</label>
+      <input class="vo-controlo" id="idiomas-nome" name="nome" type="text" maxlength="40" required>
+    </div>
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="idiomas-nivel">Nível</label>
+      <select class="vo-controlo" id="idiomas-nivel" name="nivel" data-opcoes="nivel_idioma" required>
+        <option value="">Escolha</option>
+      </select>
+    </div>
+    </div>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-projetos-titulo" id="seccao-projetos">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-projetos-titulo">Projetos</h2>
+        <p class="vo-texto vo-texto--secundario">Trabalhos de que se orgulha, com uma ligação se houver.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="projetos" aria-expanded="false" aria-controls="projetos-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="projetos"></div>
+    <form class="vo-formulario" id="projetos-form" data-formulario="projetos" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="projetos-titulo">Nome do projeto</label>
+      <input class="vo-controlo" id="projetos-titulo" name="titulo" type="text" maxlength="80" required>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="projetos-descricao">O que foi e o que fez</label>
+      <textarea class="vo-controlo" id="projetos-descricao" name="descricao" rows="3" maxlength="300" required></textarea>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="projetos-ligacao">Ligação (começa por https://) <span class="vo-campo__opcional">(opcional)</span></label>
+      <input class="vo-controlo" id="projetos-ligacao" name="ligacao" type="url" maxlength="200">
+    </div>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="vo-seccao vo-perfil-seccao" aria-labelledby="editar-cv-titulo" id="seccao-cv">
+    <div class="vo-seccao__cabecalho">
+      <div>
+        <h2 class="vo-titulo-seccao" id="editar-cv-titulo">CV</h2>
+        <p class="vo-texto vo-texto--secundario">O CV é facultativo nas candidaturas. As empresas só vêem o que enviar com uma candidatura.</p>
+      </div>
+      <p><button type="button" class="vo-botao vo-botao--secundario vo-botao--pequeno" data-editar="cv" aria-expanded="false" aria-controls="cv-form"><span class="vo-icone" data-icone="editar" aria-hidden="true"></span><span data-editar-rotulo>Editar</span></button></p>
+    </div>
+    <div data-vista="cv"></div>
+    <form class="vo-formulario" id="cv-form" data-formulario="cv" hidden novalidate>
+      <input type="hidden" name="id">
+      <div data-alerta-form hidden></div>
+      <div class="vo-ficheiro">
+        <input class="vo-ficheiro__entrada" type="file" id="cv-ficheiro" name="cv" accept=".pdf,.doc,.docx" required aria-labelledby="editar-cv-titulo" aria-describedby="cv-ajuda">
+        <label class="vo-ficheiro__botao" for="cv-ficheiro"><span class="vo-icone" data-icone="documento" aria-hidden="true"></span>Escolher ficheiro</label>
+        <span class="vo-ficheiro__nome" data-ficheiro-nome></span>
+      </div>
+      <p class="vo-ajuda" id="cv-ajuda">PDF ou Word, até 2 MB. Guarda-se no seu perfil para enviar com as candidaturas.</p>
+      <div class="vo-formulario__acoes">
+        <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A guardar...">Guardar</button>
+        <button type="button" class="vo-botao vo-botao--secundario" data-cancelar>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+
+    </main>
+
+    <vo-menu tipo="profissional" ativo="perfil"></vo-menu>
+  </div>
+
+</body>
+</html>

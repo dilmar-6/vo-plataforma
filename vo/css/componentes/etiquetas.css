@@ -1,0 +1,80 @@
+/* ==========================================================================
+   ETIQUETAS E SELOS
+   O que trata: etiquetas curtas de estado ou palavra-chave e o selo "Novo".
+   Onde é usado: cartões de vaga, candidaturas, entrevistas, listas, formulários.
+   O que se pode mudar: cores em variaveis.css/tema-escuro.css.
+   Regras: selecionada → violeta, texto branco; "Novo" e sucesso → lima, texto preto;
+           erro e aviso levam sempre ícone e texto.
+   ========================================================================== */
+
+/* ETIQUETA NEUTRA */
+.vo-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: 1.75rem;
+  padding-inline: var(--esp-3);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-relevo);
+  color: var(--cor-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 500;
+  line-height: var(--lh-rotulo);
+}
+
+/* SELECIONADA: violeta, texto branco */
+.vo-etiqueta--selecionada {
+  background: var(--cor-selecionado);
+  color: var(--cor-selecionado-texto);
+}
+
+/* SUCESSO: lima, texto preto */
+.vo-etiqueta--sucesso {
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+}
+.vo-etiqueta--erro {
+  background: var(--cor-erro-suave);
+  color: var(--cor-erro);
+}
+.vo-etiqueta--aviso {
+  background: var(--cor-aviso-suave);
+  color: var(--cor-aviso);
+}
+.vo-etiqueta--realce {
+  background: var(--cor-realce-suave);
+  color: var(--cor-texto);
+}
+
+/* Ponto de estado (antes do texto) */
+.vo-etiqueta__ponto {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* SELO "NOVO": lima, texto preto, maiúsculas */
+.vo-selo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding-inline: var(--esp-3);
+  border-radius: var(--raio-etiqueta);
+  background: var(--cor-realce);
+  color: var(--cor-realce-texto);
+  font-size: var(--fs-legenda);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: var(--lh-rotulo);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Lista de etiquetas com 12px entre elas */
+.vo-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}

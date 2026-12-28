@@ -1,0 +1,19 @@
+/* ==========================================================================
+   PÁGINA: ENTRADA (index.html)
+   O que trata: o ecrã que se vê enquanto a entrada encaminha para o login ou para o Início.
+   Onde é usado: paginas geradas com o molde "entrada" (scripts/gerar-paginas.js).
+   O que se pode mudar: o alinhamento e o espaço à volta da marca.
+   ========================================================================== */
+
+/* Marca ao centro, com o aviso "A abrir a VO..." por baixo */
+.vo-entrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-4);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--esp-5);
+  text-align: center;
+}

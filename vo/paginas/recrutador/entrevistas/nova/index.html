@@ -1,0 +1,163 @@
+<!-- ==========================================================================
+     MARCAR ENTREVISTA (recrutador/entrevistas/nova)
+     O que trata: marcar uma entrevista: candidato, data, hora e modalidade — presencial (morada) ou online (ligação).
+     Onde é usado: ecrã recrutador/entrevistas/nova.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/recrutador/entrevista-nova.js;
+                 os estilos em css/paginas/recrutador/ambiente.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../../../" data-acesso="recrutador">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Marcar uma entrevista na VO.">
+  <title>Marcar entrevista · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../../../css/base/reset.css">
+  <link rel="stylesheet" href="../../../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../../../css/componentes/header.css">
+  <link rel="stylesheet" href="../../../../css/paginas/recrutador/ambiente.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../../../js/servicos/rotas.js"></script>
+  <script src="../../../../js/servicos/armazenamento.js"></script>
+  <script src="../../../../js/dados-temporarios/datas.js"></script>
+  <script src="../../../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../../../js/servicos/dados.js"></script>
+  <script src="../../../../js/servicos/validacao.js"></script>
+  <script src="../../../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../../../js/servicos/sessao.js"></script>
+  <script src="../../../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../../../js/servicos/formato.js" defer></script>
+  <script src="../../../../js/servicos/estados.js" defer></script>
+  <script src="../../../../js/servicos/permissoes.js" defer></script>
+  <script src="../../../../js/servicos/perfis.js" defer></script>
+  <script src="../../../../js/servicos/vagas.js" defer></script>
+  <script src="../../../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../../../js/servicos/empresas.js" defer></script>
+  <script src="../../../../js/servicos/avisos.js" defer></script>
+  <script src="../../../../js/servicos/denuncias.js" defer></script>
+  <script src="../../../../js/servicos/admin.js" defer></script>
+  <script src="../../../../js/servicos/conta.js" defer></script>
+  <script src="../../../../js/componentes/icones.js" defer></script>
+  <script src="../../../../js/componentes/dom.js" defer></script>
+  <script src="../../../../js/componentes/ui.js" defer></script>
+  <script src="../../../../js/componentes/formulario.js" defer></script>
+  <script src="../../../../js/componentes/contacto.js" defer></script>
+  <script src="../../../../js/componentes/cartoes.js" defer></script>
+  <script src="../../../../js/componentes/ficha.js" defer></script>
+  <script src="../../../../js/componentes/ecra.js" defer></script>
+  <script src="../../../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../../../js/componentes/mascote.js" defer></script>
+  <script src="../../../../js/componentes/menu.js" defer></script>
+  <script src="../../../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../../../js/componentes/logotipo.js" defer></script>
+  <script src="../../../../js/paginas/recrutador/entrevista-nova.js" defer></script>
+</head>
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Estrutura do ambiente: cabeçalho, conteúdo e menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho titulo="Marcar entrevista"></vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo" tabindex="-1">
+  <header class="vo-cabecalho-pagina">
+    <div class="vo-cabecalho-pagina__texto">
+      <h1 class="vo-titulo-pagina">Marcar entrevista</h1>
+      <p class="vo-texto vo-texto--secundario">O candidato recebe um aviso e pode aceitar, recusar ou propor outra data. Salário não se negoceia na plataforma.</p>
+    </div>
+  </header>
+
+  <form class="vo-formulario vo-estreito" id="entrevista-form" novalidate>
+  <div data-alerta hidden></div>
+
+    <div class="vo-campo vo-select">
+      <label class="vo-campo__rotulo vo-rotulo" for="candidatura">Candidato</label>
+      <select class="vo-controlo" id="candidatura" name="candidatura" data-opcoes="candidaturas" required>
+        <option value="">Escolha</option>
+      </select>
+<span class="vo-icone vo-select__seta" data-icone="seta-baixo" aria-hidden="true"></span>
+    </div>
+    <div class="vo-campos vo-campos--par">
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="data">Data</label>
+      <input class="vo-controlo" id="data" name="data" type="date" required>
+    </div>
+    <div class="vo-campo">
+      <label class="vo-campo__rotulo vo-rotulo" for="hora">Hora</label>
+      <input class="vo-controlo" id="hora" name="hora" type="time" required>
+    </div>
+    </div>
+    <fieldset class="vo-campo">
+      <legend class="vo-campo__rotulo vo-rotulo">Modalidade</legend>
+      <div class="vo-escolhas vo-escolhas--dois">
+        <label class="vo-escolha"><input type="radio" name="modalidade" value="presencial" checked><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-escolha__titulo">Presencial</span><span class="vo-escolha__texto">A empresa recebe o candidato numa morada.</span></label>
+        <label class="vo-escolha"><input type="radio" name="modalidade" value="online"><span class="vo-verificacao__marca" aria-hidden="true"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-escolha__titulo">Online</span><span class="vo-escolha__texto">Por uma ligação (começa por https://).</span></label>
+      </div>
+    </fieldset>
+    <div class="vo-campo" data-modalidade="presencial">
+      <label class="vo-campo__rotulo vo-rotulo" for="morada_ou_ligacao">Morada da entrevista</label>
+      <input class="vo-controlo" id="morada_ou_ligacao" name="morada_ou_ligacao" type="text" maxlength="160" placeholder="Rua, número, município, província">
+    </div>
+    <div class="vo-campo" data-modalidade="online" hidden>
+      <label class="vo-campo__rotulo vo-rotulo" for="ligacao">Ligação da entrevista</label>
+      <input class="vo-controlo" id="ligacao" name="ligacao" type="url" maxlength="200" placeholder="https://…">
+      <p class="vo-ajuda" id="ligacao-ajuda">A ligação de uma chamada (Zoom, Meet, Teams…).</p>
+    </div>
+    <div class="vo-formulario__acoes">
+      <button type="submit" class="vo-botao vo-botao--principal" data-ao-enviar="A marcar..."><span class="vo-icone" data-icone="calendario" aria-hidden="true"></span>Marcar entrevista</button>
+      <a class="vo-botao vo-botao--secundario" data-voltar><span class="vo-icone" data-icone="voltar" aria-hidden="true"></span>Voltar</a>
+    </div>
+  </form>
+
+  <div data-zona="sucesso" hidden></div>
+
+    </main>
+
+    <vo-menu tipo="recrutador" ativo="entrevistas"></vo-menu>
+  </div>
+
+</body>
+</html>

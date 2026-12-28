@@ -1,0 +1,18 @@
+/* ==========================================================================
+   TERMOS E POLÍTICA DE PRIVACIDADE
+   Usado em: paginas/termos e paginas/privacidade.
+   Muda aqui a largura e o espaçamento das páginas de texto.
+   ========================================================================== */
+.vo-juridico {
+  max-width: 48rem;
+  padding-block: var(--esp-6) var(--esp-8);
+}
+@media (min-width: 768px) {
+  .vo-juridico { padding-block: var(--esp-8); }
+}
+.vo-juridico .vo-seccao { margin-block-start: var(--esp-5); }
+@media (min-width: 768px) {
+  .vo-juridico .vo-seccao { margin-block-start: var(--esp-6); }
+}
+.vo-juridico .vo-seccao .vo-texto { margin-block-start: var(--esp-2); color: var(--cor-texto-2); }
+.vo-juridico > .vo-legenda { display: block; margin-block-start: var(--esp-6); }

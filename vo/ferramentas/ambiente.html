@@ -1,0 +1,200 @@
+<!-- ==========================================================================
+     AMBIENTE DE EXEMPLO (página de trabalho)
+     O que trata: mostra o menu e o cabeçalho reutilizáveis dentro da armação real dos
+                 ambientes, em telemóvel, tablet e computador e nos dois temas.
+     Onde é usado: página de trabalho em vo/ferramentas/ambiente.html; não é um ecrã
+                 do produto (os ecrãs reais estão em vo/paginas/).
+     O que se pode mudar: ?ambiente=recrutador no endereço troca o menu e o cabeçalho;
+                 os estilos em css/paginas/base/ambiente-exemplo.css e o comportamento em
+                 js/paginas/base/ambiente-exemplo.js. O conteúdo é de exemplo e vive
+                 só nesta página.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Página de trabalho com a armação dos ambientes da VO, com dados de exemplo.">
+  <title>Ambiente de exemplo · VO</title>
+
+  <!-- Ícone do separador (muda com o tema) e fonte local -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/menu.css">
+  <link rel="stylesheet" href="../../css/componentes/header.css">
+
+  <!-- Estilos desta página -->
+  <link rel="stylesheet" href="../../css/paginas/base/ambiente-exemplo.css">
+
+  <!-- Serviços de que o menu e o cabeçalho precisam (rotas, sessão e avisos); sem guarda de acesso -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+  <script src="../../js/dados-temporarios/datas.js"></script>
+  <script src="../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../js/servicos/dados.js"></script>
+  <script src="../../js/servicos/validacao.js"></script>
+  <script src="../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../js/servicos/sessao.js"></script>
+
+  <!-- Componentes e comportamento desta página (a ordem importa) -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/componentes/menu.js" defer></script>
+  <script src="../../js/componentes/cabecalho.js" defer></script>
+  <script src="../../js/paginas/base/ambiente-exemplo.js" defer></script>
+</head>
+
+<body class="vo-app">
+  <!-- Atalho de acessibilidade -->
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <!-- Armação do ambiente: cabeçalho + conteúdo + menu -->
+  <div class="vo-estrutura">
+    <vo-cabecalho
+      tipo="profissional"
+      titulo="Início"
+      utilizador="Ana Exemplo"
+      notificacoes="2"
+      href-notificacoes="#"
+      href-definicoes="#"
+      href-inicio="#">
+    </vo-cabecalho>
+
+    <main class="vo-conteudo" id="conteudo">
+      <!-- Controlos só de trabalho -->
+      <section class="demo-barra" aria-label="Controlos desta página de trabalho">
+        <div class="demo-barra__texto">
+          <p class="vo-sobretitulo">Armação dos ambientes</p>
+          <p class="vo-texto"><strong>Dados de exemplo.</strong> Esta página mostra o menu e o cabeçalho na armação real; os ecrãs do produto estão em paginas/ e pedem sessão iniciada.</p>
+        </div>
+        <div class="demo-barra__controlos">
+          <div class="demo-barra__ambientes" role="group" aria-label="Escolher o ambiente">
+            <a class="demo-barra__ligacao" href="ambiente.html" data-ambiente="profissional">Profissional</a>
+            <a class="demo-barra__ligacao" href="ambiente.html?ambiente=recrutador" data-ambiente="recrutador">Recrutador</a>
+          </div>
+          <a class="vo-botao vo-botao--fantasma vo-botao--pequeno" href="kit.html">
+            <span class="vo-icone" data-icone="voltar" aria-hidden="true"></span> Voltar ao kit
+          </a>
+        </div>
+      </section>
+
+      <!-- Aviso mostrado ao pedir "Terminar sessão" nesta página -->
+      <div class="vo-alerta vo-alerta--info" role="status" data-demo-aviso hidden>
+        <span class="vo-icone vo-alerta__icone" data-icone="info" aria-hidden="true"></span>
+        <div class="vo-alerta__conteudo">
+          <p class="vo-alerta__titulo">Página de trabalho</p>
+          <p class="vo-alerta__texto">Aqui não há sessão a terminar. Numa conta com sessão iniciada, "Terminar sessão" fecha a sessão e volta à entrada da VO.</p>
+        </div>
+      </div>
+
+      <!-- Título da página -->
+      <header class="vo-cabecalho-pagina">
+        <div class="vo-cabecalho-pagina__texto">
+          <p class="vo-sobretitulo" data-demo-contexto>Ambiente do profissional · exemplo</p>
+          <h1 class="vo-titulo-pagina" data-demo-saudacao>Olá, Ana</h1>
+          <p class="vo-texto vo-texto--secundario">A armação é a mesma de todos os ecrãs internos: menu lateral no computador e barra inferior no telemóvel e no tablet, cabeçalho fixo e conteúdo com largura máxima de 1200px.</p>
+        </div>
+        <span class="vo-selo">Dados de exemplo</span>
+      </header>
+
+      <!-- Blocos de conteúdo de exemplo -->
+      <div class="vo-grelha">
+        <article class="vo-cartao vo-grelha__dois-tercos">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Zona de conteúdo · exemplo</p>
+              <h2 class="vo-titulo-seccao">O conteúdo de cada ecrã entra aqui</h2>
+            </div>
+            <span class="vo-selo">Exemplo</span>
+          </div>
+          <p class="vo-texto vo-texto--secundario">Este bloco mostra o esqueleto da página: grelha de 4, 8 e 12 colunas, cartões com o raio e a borda do tema e texto que acompanha o tamanho de letra escolhido.</p>
+          <div class="vo-fileira">
+            <span class="vo-etiqueta">Telemóvel · 4 colunas</span>
+            <span class="vo-etiqueta">Tablet · 8 colunas</span>
+            <span class="vo-etiqueta">Computador · 12 colunas</span>
+          </div>
+        </article>
+
+        <article class="vo-cartao vo-grelha__terco">
+          <p class="vo-sobretitulo">Progresso · exemplo</p>
+          <h2 class="vo-titulo-cartao">Perfil 60% completo</h2>
+          <div class="vo-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" aria-label="Progresso de exemplo do perfil">
+            <div class="vo-progresso__trilho">
+              <div class="vo-progresso__barra demo-progresso-60"></div>
+            </div>
+          </div>
+          <p class="vo-legenda">Barra de exemplo para testar a cor do tema: violeta no claro, lima no escuro.</p>
+        </article>
+
+        <article class="vo-cartao demo-cartao-largo">
+          <div class="vo-cartao__topo">
+            <div class="vo-cartao__cabecalho">
+              <p class="vo-sobretitulo">Estado de carregamento · exemplo</p>
+              <h2 class="vo-titulo-cartao">Conteúdo em preparação</h2>
+            </div>
+            <span class="vo-selo">Exemplo</span>
+          </div>
+          <div class="demo-carregamento" role="status" aria-live="polite">
+            <p class="vo-carregando">
+              <span class="vo-icone" data-icone="carregando" aria-hidden="true"></span>
+              A carregar...
+            </p>
+            <div class="vo-esqueleto-linha" aria-hidden="true">
+              <span class="vo-esqueleto vo-esqueleto--avatar"></span>
+              <div class="vo-esqueleto-linha__texto">
+                <span class="vo-esqueleto vo-esqueleto--texto"></span>
+                <span class="vo-esqueleto vo-esqueleto--texto vo-esqueleto--curto"></span>
+              </div>
+            </div>
+            <span class="vo-esqueleto vo-esqueleto--cartao" aria-hidden="true"></span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- Menu reutilizável: barra em baixo no telemóvel/tablet, lateral no computador -->
+    <vo-menu tipo="profissional" ativo="inicio" href-inicio="#"></vo-menu>
+  </div>
+</body>
+</html>

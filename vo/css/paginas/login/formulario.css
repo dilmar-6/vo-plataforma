@@ -1,0 +1,82 @@
+/* ==========================================================================
+   FORMULÁRIO DO LOGIN
+   Usado em: login, recuperação de conta e registo.
+   Muda aqui o cartão translúcido, o mascote e a frase curta sobre a VO.
+   Regras: telemóvel → mascote pequeno acima do título, sem tirar "Entrar" do ecrã;
+           computador → mascote grande no lado oposto ao formulário.
+   ========================================================================== */
+.login-painel {
+  display: grid;
+  align-content: center;
+  padding: var(--esp-6) var(--esp-4) var(--esp-8);
+}
+@media (min-width: 1024px) {
+  .login-painel { padding: var(--esp-8) var(--esp-7); }
+}
+
+/* Ecrãs de entrada centrados: sem mascote, cartão opaco */
+.entrada-painel {
+  display: grid;
+  align-content: center;
+  padding: var(--esp-6) var(--esp-4) var(--esp-8);
+}
+@media (min-width: 1024px) {
+  .entrada-painel { padding: var(--esp-8) var(--esp-7); }
+}
+.entrada-painel .login-cartao { background: var(--cor-cartao); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Cartão mais largo para as duas escolhas grandes */
+.login-cartao--largo { max-width: 40rem; }
+
+/* Cartão translúcido do formulário */
+.login-cartao {
+  display: grid;
+  gap: var(--esp-5);
+  width: 100%;
+  max-width: var(--largura-form);
+  margin-inline: auto;
+  padding: var(--esp-5);
+  border: var(--borda-fina) solid var(--cor-cartao-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-translucido);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Cabeçalho do cartão: logótipo, mascote (só no telemóvel) e título */
+.login-cartao__topo { display: grid; gap: var(--esp-4); justify-items: start; }
+.login-cartao__titulo { font-size: var(--fs-pagina); }
+.login-cartao__mascote { display: block; }
+.login-cartao__rodape { text-align: center; color: var(--cor-texto-2); }
+.login-cartao__acoes { display: grid; }
+.login-cartao__ligacao { justify-self: center; }
+
+/* No computador o mascote grande vive no painel do lado, não no cartão */
+@media (min-width: 1024px) {
+  .login-cartao__mascote { display: none; }
+}
+
+/* Lado das boas-vindas: só no computador */
+.login-lado { display: none; }
+@media (min-width: 1024px) {
+  .login-lado {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--esp-5);
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: var(--esp-8) var(--esp-7);
+    text-align: center;
+  }
+}
+
+/* Frase curta sobre a VO (nunca texto longo sobre o gradiente) */
+.login-lado__frase {
+  max-width: 22rem;
+  font-size: var(--fs-cartao);
+  font-weight: 500;
+  line-height: var(--lh-titulo-2);
+  text-wrap: balance;
+}

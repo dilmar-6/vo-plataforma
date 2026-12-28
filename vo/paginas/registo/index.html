@@ -1,0 +1,153 @@
+<!-- ==========================================================================
+     CRIAR CONTA (registo)
+     O que trata: criação de conta com e-mail ou telefone, palavra-passe, termos e 18 anos ou mais.
+     Onde é usado: ecrã registo.
+     O que se pode mudar: os textos desta página; o comportamento em js/paginas/publicas/registo.js;
+                 os estilos em css/paginas/login/fundo.css, css/paginas/login/formulario.css.
+     Gerado por scripts/gerar-paginas.js; não tem CSS nem JavaScript dentro.
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt" data-raiz="../../" data-acesso="visitante">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Criar conta na VO.">
+  <title>Criar conta · VO</title>
+
+  <!-- Ícone do separador (muda com o tema); a fonte vem em css/base/fonte-embed.css -->
+  <link rel="icon" href="../../assets/logotipos/logo_vo_black.svg" type="image/svg+xml" data-logotipo>
+
+  <!-- Tema: aplicado antes de a página aparecer -->
+  <script src="../../js/servicos/tema.js"></script>
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="../../css/base/fonte-embed.css">
+  <link rel="stylesheet" href="../../css/base/reset.css">
+  <link rel="stylesheet" href="../../css/base/variaveis.css">
+  <link rel="stylesheet" href="../../css/base/tema-escuro.css">
+  <link rel="stylesheet" href="../../css/base/tipografia.css">
+  <link rel="stylesheet" href="../../css/base/layout.css">
+
+  <!-- Componentes reutilizáveis -->
+  <link rel="stylesheet" href="../../css/componentes/icone.css">
+  <link rel="stylesheet" href="../../css/componentes/logotipo.css">
+  <link rel="stylesheet" href="../../css/componentes/avatar.css">
+  <link rel="stylesheet" href="../../css/componentes/botoes.css">
+  <link rel="stylesheet" href="../../css/componentes/formularios.css">
+  <link rel="stylesheet" href="../../css/componentes/cartoes.css">
+  <link rel="stylesheet" href="../../css/componentes/etiquetas.css">
+  <link rel="stylesheet" href="../../css/componentes/alertas.css">
+  <link rel="stylesheet" href="../../css/componentes/progresso.css">
+  <link rel="stylesheet" href="../../css/componentes/estados.css">
+  <link rel="stylesheet" href="../../css/componentes/listas.css">
+  <link rel="stylesheet" href="../../css/componentes/ficha.css">
+  <link rel="stylesheet" href="../../css/componentes/mascote.css">
+  <link rel="stylesheet" href="../../css/paginas/login/fundo.css">
+  <link rel="stylesheet" href="../../css/paginas/login/formulario.css">
+
+  <!-- Serviços: aplicam as guardas de acesso antes de a página aparecer -->
+  <script src="../../js/servicos/rotas.js"></script>
+  <script src="../../js/servicos/armazenamento.js"></script>
+  <script src="../../js/dados-temporarios/datas.js"></script>
+  <script src="../../js/dados-temporarios/localidades.js"></script>
+  <script src="../../js/dados-temporarios/catalogo.js"></script>
+  <script src="../../js/dados-temporarios/utilizadores.js"></script>
+  <script src="../../js/dados-temporarios/perfis.js"></script>
+  <script src="../../js/dados-temporarios/empresas.js"></script>
+  <script src="../../js/dados-temporarios/vagas.js"></script>
+  <script src="../../js/dados-temporarios/candidaturas.js"></script>
+  <script src="../../js/dados-temporarios/entrevistas.js"></script>
+  <script src="../../js/dados-temporarios/notificacoes.js"></script>
+  <script src="../../js/dados-temporarios/denuncias-pedidos.js"></script>
+  <script src="../../js/servicos/dados.js"></script>
+  <script src="../../js/servicos/validacao.js"></script>
+  <script src="../../js/servicos/autenticacao-simulada.js"></script>
+  <script src="../../js/servicos/sessao.js"></script>
+  <script src="../../js/servicos/sessao-guarda.js"></script>
+
+  <!-- Serviços, componentes e comportamento desta página -->
+  <script src="../../js/servicos/formato.js" defer></script>
+  <script src="../../js/servicos/estados.js" defer></script>
+  <script src="../../js/servicos/permissoes.js" defer></script>
+  <script src="../../js/servicos/perfis.js" defer></script>
+  <script src="../../js/servicos/vagas.js" defer></script>
+  <script src="../../js/servicos/candidaturas.js" defer></script>
+  <script src="../../js/servicos/entrevistas.js" defer></script>
+  <script src="../../js/servicos/empresas.js" defer></script>
+  <script src="../../js/servicos/avisos.js" defer></script>
+  <script src="../../js/servicos/denuncias.js" defer></script>
+  <script src="../../js/servicos/admin.js" defer></script>
+  <script src="../../js/servicos/conta.js" defer></script>
+  <script src="../../js/componentes/icones.js" defer></script>
+  <script src="../../js/componentes/dom.js" defer></script>
+  <script src="../../js/componentes/ui.js" defer></script>
+  <script src="../../js/componentes/formulario.js" defer></script>
+  <script src="../../js/componentes/contacto.js" defer></script>
+  <script src="../../js/componentes/cartoes.js" defer></script>
+  <script src="../../js/componentes/ficha.js" defer></script>
+  <script src="../../js/componentes/ecra.js" defer></script>
+  <script src="../../js/componentes/avisos-lista.js" defer></script>
+  <script src="../../js/componentes/mascote.js" defer></script>
+  <script src="../../js/componentes/logotipo.js" defer></script>
+  <script src="../../js/paginas/publicas/registo.js" defer></script>
+</head>
+<body class="vo-app">
+  <a class="vo-saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<div class="entrada-fundo">
+  <main class="entrada-painel" aria-labelledby="registo-titulo">
+    <div class="login-cartao">
+      <div class="login-cartao__topo">
+        <vo-logotipo></vo-logotipo>
+        <h1 class="vo-titulo-pagina login-cartao__titulo" id="registo-titulo">Criar conta</h1>
+        <p class="vo-texto vo-texto--secundario">É gratuito. Só precisamos do essencial para começar.</p>
+      </div>
+      <form class="vo-formulario" id="registo-form" novalidate>
+        <div data-alerta hidden></div>
+        <fieldset class="vo-campo">
+          <legend class="vo-campo__rotulo vo-rotulo">Como quer criar a conta?</legend>
+          <div class="vo-segmentado">
+            <div class="vo-segmentado__opcoes">
+              <label class="vo-segmentado__opcao"><input type="radio" name="metodo" value="email" checked><span class="vo-segmentado__rotulo"><span class="vo-icone" data-icone="correio" aria-hidden="true"></span>E-mail</span></label>
+              <label class="vo-segmentado__opcao"><input type="radio" name="metodo" value="telefone"><span class="vo-segmentado__rotulo"><span class="vo-icone" data-icone="telefone" aria-hidden="true"></span>Telefone</span></label>
+            </div>
+          </div>
+        </fieldset>
+        <div class="vo-campo" data-metodo="email">
+          <label class="vo-campo__rotulo vo-rotulo" for="registo-email">E-mail</label>
+          <input class="vo-controlo" id="registo-email" name="email" type="email" inputmode="email" autocomplete="username email" placeholder="nome@email.com">
+        </div>
+        <div class="vo-campo" data-metodo="telefone" hidden>
+          <label class="vo-campo__rotulo vo-rotulo" for="registo-telefone">Telefone</label>
+          <div class="vo-telefone">
+            <span class="vo-telefone__prefixo" aria-hidden="true">+244</span>
+            <input class="vo-controlo" id="registo-telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="9" placeholder="912 345 678" aria-describedby="registo-telefone-ajuda">
+          </div>
+          <p class="vo-ajuda" id="registo-telefone-ajuda">9 algarismos, começados por 9.</p>
+        </div>
+        <div class="vo-campo vo-campo-senha">
+          <label class="vo-campo__rotulo vo-rotulo" for="palavra_passe">Palavra-passe</label>
+          <input class="vo-controlo" id="palavra_passe" name="palavra_passe" type="password" autocomplete="new-password" aria-describedby="palavra_passe-ajuda">
+          <button class="vo-campo-senha__botao" type="button" data-acao="mostrar-senha" aria-controls="palavra_passe" aria-pressed="false" aria-label="Mostrar palavra-passe">
+            <span class="vo-icone vo-campo-senha__icone-mostrar" data-icone="olho" aria-hidden="true"></span><span class="vo-icone vo-campo-senha__icone-ocultar" data-icone="olho-fechado" aria-hidden="true"></span>
+          </button>
+          <p class="vo-ajuda" id="palavra_passe-ajuda">Pelo menos 8 caracteres.</p>
+        </div>
+        <fieldset class="vo-campo">
+          <legend class="vo-campo__rotulo vo-rotulo">Antes de continuar</legend>
+            <div class="vo-verificacoes">
+              <label class="vo-verificacao"><input type="checkbox" name="termos"><span class="vo-verificacao__marca"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-verificacao__texto">Aceito os <a class="vo-ligacao" href="../termos/index.html">termos</a> e a <a class="vo-ligacao" href="../privacidade/index.html">política de privacidade</a>.</span></label>
+              <label class="vo-verificacao"><input type="checkbox" name="maior18"><span class="vo-verificacao__marca"><span class="vo-icone" data-icone="check" aria-hidden="true"></span></span><span class="vo-verificacao__texto">Confirmo que tenho 18 anos ou mais.</span></label>
+            </div>
+        </fieldset>
+        <div class="vo-formulario__acoes">
+          <button class="vo-botao vo-botao--principal vo-botao--bloco" type="submit" data-ao-enviar="A criar...">Continuar</button>
+        </div>
+      </form>
+      <p class="login-cartao__rodape">Já tem conta? <a class="vo-ligacao" href="../login/index.html">Entrar</a></p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

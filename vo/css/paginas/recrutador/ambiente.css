@@ -1,0 +1,46 @@
+/* ==========================================================================
+   PÁGINAS DO AMBIENTE DO RECRUTADOR
+   O que trata: o que é próprio dos ecrãs do recrutador — os números no Início, os filtros
+                 de candidatos, as linhas de requisitos no formulário da vaga e a marcação
+                 da entrevista.
+   Onde é usado: Início, Vagas, vaga nova, Candidatos, Entrevistas e Perfil do recrutador.
+   O que se pode mudar: as medidas; as cores vêm todas de variaveis.css e tema-escuro.css.
+   Regras: um só botão principal por ecrã; requisitos só se editam nas primeiras 48 horas;
+           cancelar pede confirmação e motivo; nada de mascote nas decisões.
+   ========================================================================== */
+
+/* NÚMEROS no Início: vagas abertas, candidaturas por ver, entrevistas por responder */
+.vo-numeros-inicio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-3);
+}
+@media (max-width: 480px) {
+  .vo-numeros-inicio { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* REQUISITOS do formulário da vaga: uma linha por requisito */
+.vo-requisito-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: var(--esp-2) var(--esp-3);
+}
+@media (max-width: 480px) {
+  .vo-requisito-linha { grid-template-columns: minmax(0, 1fr) auto; }
+  .vo-requisito-linha > .vo-campo { grid-column: 1 / -1; }
+  .vo-requisito-linha .vo-verificacao { grid-column: 1; grid-row: 2; }
+  .vo-requisito-linha [data-requisito-remover] { grid-column: 2; grid-row: 2; }
+}
+.vo-requisito-linha .vo-verificacao { min-height: var(--alt-campo); }
+.vo-requisito-linha .vo-botao-icone { min-height: var(--alt-campo); min-width: var(--alt-campo); }
+
+
+/* Bloqueio dos requisitos depois das 48 horas */
+.vo-requisito-linha .vo-controlo:disabled,
+.vo-requisito-linha input:disabled + .vo-verificacao__marca { opacity: 0.6; cursor: not-allowed; }
+
+/* Nota de estado da verificação no Início */
+.vo-verificacao-nota { display: flex; align-items: flex-start; gap: var(--esp-3); }
+.vo-verificacao-nota .vo-icone { flex: none; margin-block-start: 0.15em; }
